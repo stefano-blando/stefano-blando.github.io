@@ -1,0 +1,62 @@
+{
+  "projects/advanced-recommender-system": {
+    "pillar": "side",
+    "caption": "fig. · 22×36 ratings · 18% observed · rank-3 completion · seed 528"
+  },
+  "projects/ai-photo-editor": {
+    "pillar": "side",
+    "caption": "fig. · one click · predicted mask · 160×100 grid · seed 807"
+  },
+  "projects/gas-network-risk-forecasting": {
+    "pillar": "flows",
+    "caption": "fig. · GARCH(1,1) · 300 Monte Carlo paths · 50% and 90% bands · seed 892"
+  },
+  "projects/island-model-smc": {
+    "pillar": "trust",
+    "caption": "fig. · 70 simulation runs · mean and 95% interval · seed 605"
+  },
+  "projects/multi-agent-orchestration": {
+    "pillar": "agents",
+    "caption": "fig. · 300 agents · 3 types · 160 steps · seed 773"
+  },
+  "projects/network-crash-prediction": {
+    "pillar": "world",
+    "caption": "fig. · 120 nodes · 258 links · 4 communities · seed 218"
+  },
+  "projects/neurips-2026-agenthon": {
+    "pillar": "agents",
+    "caption": "fig. · GARCH(1,1) · 300 Monte Carlo paths · 50% and 90% bands · seed 710"
+  },
+  "projects/nlp-semantic-network-analysis": {
+    "pillar": "flows",
+    "caption": "fig. · 120 nodes · 266 links · 4 communities · seed 439"
+  },
+  "projects/peft-finetuning": {
+    "pillar": "side",
+    "caption": "fig. · frozen weights · rank-2 adapter on one layer · seed 425"
+  },
+  "projects/pokenexus": {
+    "pillar": "side",
+    "caption": "fig. · 120 nodes · 264 links · 4 communities · seed 912"
+  },
+  "projects/rag-chatbot": {
+    "pillar": "side",
+    "caption": "fig. · 420 passages · query and its 8 nearest neighbours · seed 212"
+  },
+  "projects/real-estate-ai-agent": {
+    "pillar": "agents",
+    "caption": "fig. · 160 observed sales · 7-nearest-neighbour price surface · seed 384"
+  },
+  "projects/risk-sentinel": {
+    "pillar": "flows",
+    "caption": "fig. · 120 nodes · 262 links · cascade reaches 37 · seed 134"
+  },
+  "projects/robust-portfolio-optimization": {
+    "pillar": "trust",
+    "caption": "fig. · 9% contamination · OLS slope 0.60 vs Huber 0.70 (true 0.80) · seed 790"
+  },
+  "blog/aisola-2026-acceptance": {
+    "pillar": "trust",
+    "caption": "fig. · 300 agents · 3 types · 160 steps · seed 586"
+  }
+}

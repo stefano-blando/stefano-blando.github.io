@@ -339,7 +339,8 @@
   object-fit: cover;
   display: block;
   /* Held back until hover so a grid of thumbnails does not shout */
-  filter: grayscale(0.7) contrast(1.05) brightness(0.85);
+  /* Covers are figures now: their colour is the pillar, so it is never greyed out. */
+  filter: none;
   transform: scale(1.01);
   transition:
     filter 400ms ease,
@@ -350,7 +351,7 @@
 /* The plate number, set into the corner of the image. */
 
 .card:hover .card-media img {
-  filter: grayscale(0) contrast(1.05) brightness(1);
+  filter: brightness(1.08);
   transform: scale(1.05);
 }
 
@@ -1447,4 +1448,15 @@ a.award-title:hover {
     grid-template-columns: 1fr;
     gap: 0.4rem;
   }
+}
+
+/* Generated covers carry their caption, like a figure in a paper. */
+.figure-caption {
+  margin: 0;
+  padding: 0.6rem 0.85rem 0.7rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
