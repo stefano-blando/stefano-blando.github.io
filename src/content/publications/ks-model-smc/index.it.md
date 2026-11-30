@@ -10,6 +10,7 @@ authors:
   - Andrea Vandin
 date: '2026-06-01'
 publishDate: '2026-06-01T00:00:00Z'
+doi: 10.48550/arXiv.2605.10447
 type: Article
 venue: Preprint arXiv:2605.10447 (versione journal in preparazione)
 venue_short: Preprint arXiv (2026)

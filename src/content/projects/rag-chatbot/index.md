@@ -14,7 +14,7 @@ tags:
 links:
   - icon: brands/github
     name: Code
-    url: https://github.com/stefano-blando/custom-chatbot
+    url: https://github.com/stefano-blando/llm-rag-chatbot
 ---
 
 This project uses a deliberately small but structured domain to explore a larger idea: how to make language-model outputs more reliable by grounding them in retrieved context.

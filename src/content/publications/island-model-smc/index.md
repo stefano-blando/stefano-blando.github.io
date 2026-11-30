@@ -14,6 +14,7 @@ type: Conference paper
 venue: MARS @ ETAPS 2026, Turin, Italy (EPTCS vol. 443, pp. 3-22)
 venue_short: MARS 2026
 doi: 10.4204/EPTCS.443.2
+pdf: https://arxiv.org/pdf/2604.04543
 abstract: >-
   Agent-based models (ABMs) are increasingly used to study complex economic phenomena such as
   endogenous growth, but their analysis typically relies on ad-hoc Monte Carlo exercises without

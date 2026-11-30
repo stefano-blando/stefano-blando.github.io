@@ -14,7 +14,7 @@ tags:
 links:
   - icon: brands/github
     name: Code
-    url: https://github.com/stefano-blando/ai-photo-editor
+    url: https://github.com/stefano-blando/ai-image-editor-sam
 ---
 
 Questo progetto esplora l'intersezione tra **computer vision precisa** ed **editing generativo delle immagini** combinando **Segment Anything (SAM)** con **Stable Diffusion XL**.

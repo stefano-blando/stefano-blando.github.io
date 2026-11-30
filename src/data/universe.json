@@ -1,5 +1,4 @@
 {
-  "generatedAt": "2026-10-29",
   "source": "src/content",
   "clusters": [
     {
@@ -275,7 +274,7 @@
       "cluster": "trust",
       "kind": "publication",
       "title": "Towards Agentic Agent-based Models: Feasibility, Performance, and Statistical Model Checking",
-      "summary": "Accepted at AISoLA 2026, this paper evaluates LLM-driven agentic agent-based models with Statistical Model Checking via MultiVeStA (arXiv:2607.17948).",
+      "summary": "Published at AISoLA 2026 (LNCS, open access), this paper evaluates LLM-driven agentic agent-based models with Statistical Model Checking via MultiVeStA (arXiv:2607.17948).",
       "tags": [
         "Agentic AI",
         "Agent-Based Modeling",
@@ -407,6 +406,6 @@
   "counts": {
     "coauthors": 15,
     "institutions": 9,
-    "posts": 8
+    "posts": 10
   }
 }
