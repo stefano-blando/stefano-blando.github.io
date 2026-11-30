@@ -180,7 +180,6 @@ const clusters = CLUSTER_ORDER.map((id, index) => {
 });
 
 const universe = {
-  generatedAt: new Date().toISOString().slice(0, 10),
   source: 'src/content',
   clusters,
   nodes,

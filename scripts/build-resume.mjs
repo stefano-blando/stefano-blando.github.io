@@ -23,7 +23,6 @@ const SOURCES = {
 for (const [lang, { author: authorPath, out }] of Object.entries(SOURCES)) {
   const author = parseYaml(readFileSync(join(here, authorPath), 'utf8'));
   const resume = {
-    generatedAt: new Date().toISOString().slice(0, 10),
     source: authorPath.replace('../', ''),
     lang,
     ...buildResume(author),
