@@ -47,7 +47,7 @@ export const UI = {
     'home.role': 'PhD Candidate · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
       'Economies, markets, the climate and society as interacting systems of agents, modeled bottom-up from data and tested for what they can be trusted to say.',
-    'home.scroll': 'Scroll to explore constellation',
+    'home.scroll': 'Scroll',
     'home.contact': 'Contact',
     'home.profiles': 'Profiles',
     'home.start': 'Start',
@@ -77,12 +77,11 @@ export const UI = {
     'projects.description':
       'Simulations, interfaces and agentic systems built around the research questions.',
     'projects.count': 'projects',
-    'projects.headingA': 'Research,',
-    'projects.headingB': 'built',
+    'projects.heading': 'Projects',
     'projects.lede':
-      'Simulations, interfaces and agentic systems built around the research questions — some from the work itself, some from hackathons, some from curiosity.',
+      'Simulations, interfaces and agentic systems, built for the research, at hackathons and out of curiosity.',
     'projects.back': '← All projects',
-    'projects.filterAll': 'All Projects',
+    'projects.filterAll': 'All',
     'projects.filterResearch': 'Research Systems',
     'projects.filterHackathons': 'Hackathons',
     'projects.filterSideQuests': 'Side Quests',
@@ -91,12 +90,11 @@ export const UI = {
     'publications.description':
       'Peer-reviewed papers, conference proceedings, and preprints in multi-agent systems, formal verification, and AI.',
     'publications.count': 'publications',
-    'publications.headingA': 'Papers and',
-    'publications.headingB': 'proceedings',
+    'publications.heading': 'Publications',
     'publications.lede':
-      'Peer-reviewed papers, conference proceedings, and preprints across multi-agent systems, statistical verification, and artificial intelligence.',
+      'Peer-reviewed papers, conference proceedings and preprints.',
     'publications.back': '← All publications',
-    'publications.filterAll': 'All Works',
+    'publications.filterAll': 'All',
     'publications.filterConferences': 'Conference Proceedings',
     'publications.filterPreprints': 'Preprints & Articles',
     'publications.filterTheses': 'Theses',
@@ -109,12 +107,11 @@ export const UI = {
     'blog.title': 'News — Stefano Blando',
     'blog.description': 'Talks, papers, awards and workshops.',
     'blog.count': 'posts',
-    'blog.headingA': 'Talks, papers,',
-    'blog.headingB': 'awards',
+    'blog.heading': 'News',
     'blog.lede':
-      'What the work has been doing lately: conferences, accepted papers, prizes and the workshops behind them.',
+      'Talks, accepted papers, awards and workshops.',
     'blog.back': '← All news',
-    'blog.filterAll': 'All Dispatches',
+    'blog.filterAll': 'All',
     'blog.filterConferences': 'Conferences',
     'blog.filterWorkshops': 'Workshops',
     'blog.filterAwards': 'Awards',
@@ -122,8 +119,7 @@ export const UI = {
     'experience.title': 'Experience — Stefano Blando',
     'experience.description':
       'Academic path, professional experience, awards and grants, methods and languages.',
-    'experience.headingA': 'Experience &',
-    'experience.headingB': 'education',
+    'experience.heading': 'Experience and education',
     'experience.lede':
       "PhD in Artificial Intelligence at Scuola Superiore Sant'Anna and the University of Pisa, after statistics, finance and philosophy at Tor Vergata and La Sapienza. What follows is the whole record: degrees, roles, the awards and grants behind the work, and the methods it is done with.",
     'experience.cv': 'Download CV (PDF)',
@@ -198,7 +194,7 @@ export const UI = {
     'home.role': 'Dottorando · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
       'Economie, mercati, clima e società come sistemi interagenti di agenti, modellati dal basso a partire dai dati e verificati in ciò che possono dire in modo affidabile.',
-    'home.scroll': 'Scorri per esplorare la costellazione',
+    'home.scroll': 'Scorri',
     'home.contact': 'Contatti',
     'home.profiles': 'Profili',
     'home.start': 'Inizio',
@@ -228,12 +224,11 @@ export const UI = {
     'projects.description':
       'Simulazioni, interfacce e sistemi agentici costruiti attorno alle domande di ricerca.',
     'projects.count': 'progetti',
-    'projects.headingA': 'La ricerca,',
-    'projects.headingB': 'costruita',
+    'projects.heading': 'Progetti',
     'projects.lede':
-      'Simulazioni, interfacce e sistemi agentici costruiti attorno alle domande di ricerca — alcuni nati dal lavoro stesso, altri da hackathon, altri dalla curiosità.',
+      'Simulazioni, interfacce e sistemi agentici, costruiti per la ricerca, durante hackathon e per curiosità.',
     'projects.back': '← Tutti i progetti',
-    'projects.filterAll': 'Tutti i progetti',
+    'projects.filterAll': 'Tutti',
     'projects.filterResearch': 'Sistemi di ricerca',
     'projects.filterHackathons': 'Hackathon',
     'projects.filterSideQuests': 'Progetti personali',
@@ -242,12 +237,11 @@ export const UI = {
     'publications.description':
       'Articoli peer-reviewed, atti di convegno e preprint su sistemi multi-agente, verifica formale e IA.',
     'publications.count': 'pubblicazioni',
-    'publications.headingA': 'Articoli e',
-    'publications.headingB': 'atti di convegno',
+    'publications.heading': 'Pubblicazioni',
     'publications.lede':
-      'Articoli sottoposti a revisione paritaria, atti di convegno e preprint su sistemi multi-agente, verifica statistica e intelligenza artificiale.',
+      'Articoli con revisione paritaria, atti di convegno e preprint.',
     'publications.back': '← Tutte le pubblicazioni',
-    'publications.filterAll': 'Tutti i lavori',
+    'publications.filterAll': 'Tutti',
     'publications.filterConferences': 'Atti di conferenza',
     'publications.filterPreprints': 'Preprint & Articoli',
     'publications.filterTheses': 'Tesi',
@@ -260,12 +254,11 @@ export const UI = {
     'blog.title': 'Notizie — Stefano Blando',
     'blog.description': 'Interventi, articoli, premi e workshop.',
     'blog.count': 'notizie',
-    'blog.headingA': 'Interventi, articoli,',
-    'blog.headingB': 'premi',
+    'blog.heading': 'Notizie',
     'blog.lede':
-      'Che cosa sta facendo il lavoro in questo periodo: convegni, articoli accettati, premi e i workshop che ci stanno dietro.',
+      'Interventi, articoli accettati, premi e workshop.',
     'blog.back': '← Tutte le notizie',
-    'blog.filterAll': 'Tutte le notizie',
+    'blog.filterAll': 'Tutte',
     'blog.filterConferences': 'Conferenze',
     'blog.filterWorkshops': 'Workshop',
     'blog.filterAwards': 'Premi',
@@ -273,8 +266,7 @@ export const UI = {
     'experience.title': 'Percorso — Stefano Blando',
     'experience.description':
       'Percorso accademico, esperienza professionale, premi e finanziamenti, metodi e lingue.',
-    'experience.headingA': 'Percorso &',
-    'experience.headingB': 'formazione',
+    'experience.heading': 'Percorso e formazione',
     'experience.lede':
       "Dottorato in Intelligenza Artificiale alla Scuola Superiore Sant'Anna e all'Università di Pisa, dopo statistica, finanza e filosofia a Tor Vergata e alla Sapienza. Qui c'è tutto il percorso: titoli, ruoli, i premi e i finanziamenti dietro al lavoro, e i metodi con cui è fatto.",
     'experience.cv': 'Scarica il CV (PDF)',

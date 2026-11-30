@@ -335,8 +335,8 @@ const t = useTranslations(lang);
 
 .network-card-note {
   font-size: 0.74rem;
-  color: #c084fc;
-  font-style: italic;
+  color: var(--muted);
+  font-style: normal;
   margin: 0;
 }
 </style>
@@ -632,7 +632,7 @@ const t = useTranslations(lang);
       // Guide Circle
       guideCirc.attr('cx', cx).attr('cy', cy).attr('r', r_b)
         .attr('fill', 'none')
-        .attr('stroke', 'rgba(56, 189, 248, 0.14)')
+        .attr('stroke', 'rgba(80, 126, 211, 0.14)')
         .attr('stroke-dasharray', '4 4');
 
       // SVG Clip Paths for University & People Logos
@@ -664,7 +664,7 @@ const t = useTranslations(lang);
       linkSel.enter().append('path')
         .attr('class', 'csh-link')
         .attr('fill', 'none')
-        .attr('stroke', d => d.type === 'inst' ? '#a855f7' : (roleColors[d.source.cat] || '#38bdf8'))
+        .attr('stroke', d => d.type === 'inst' ? '#8E97A3' : (roleColors[d.source.cat] || '#507ED3'))
         .attr('stroke-dasharray', d => d.type === 'inst' ? '4 3' : 'none')
         .attr('stroke-width', d => d.type === 'inst' ? 1.4 : 1.3)
         .attr('stroke-opacity', 0.25)
@@ -695,13 +695,13 @@ const t = useTranslations(lang);
 
       topicEnt.append('rect')
         .attr('rx', 99).attr('ry', 99)
-        .attr('fill', 'rgba(12, 18, 32, 0.96)')
-        .attr('stroke', 'rgba(56, 189, 248, 0.55)')
+        .attr('fill', 'rgba(39, 32, 28, 0.96)')
+        .attr('stroke', 'rgba(80, 126, 211, 0.55)')
         .attr('stroke-width', 1.4);
 
       topicEnt.append('text')
         .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-        .attr('fill', '#f8fafc')
+        .attr('fill', '#ECE4D4')
         .style('font-size', d => `${d.fontSize || 14}px`)
         .style('font-weight', '700')
         .style('letter-spacing', '0.3px')
@@ -746,8 +746,8 @@ const t = useTranslations(lang);
       instEnt.append('circle')
         .attr('class', 'csh-inst-circle')
         .attr('r', 28)
-        .attr('fill', 'rgba(12, 17, 27, 0.96)')
-        .attr('stroke', '#a855f7')
+        .attr('fill', 'rgba(39, 32, 28, 0.96)')
+        .attr('stroke', '#8E97A3')
         .attr('stroke-width', 2.6);
 
       instEnt.append('image')
@@ -796,8 +796,8 @@ const t = useTranslations(lang);
       peopleEnt.append('circle')
         .attr('class', 'csh-node-circle')
         .attr('r', NR)
-        .attr('fill', 'rgba(12, 17, 27, 0.96)')
-        .attr('stroke', d => roleColors[d.cat] || '#38bdf8')
+        .attr('fill', 'rgba(39, 32, 28, 0.96)')
+        .attr('stroke', d => roleColors[d.cat] || '#507ED3')
         .attr('stroke-width', 2.2)
         .style('pointer-events', 'none');
 
@@ -899,7 +899,7 @@ const t = useTranslations(lang);
 
     function showCard(p) {
       if (!detailCard) return;
-      detailCard.querySelector('.card-avatar').innerHTML = `<img src="${p.avatar}" width="44" height="44" style="border-radius:50%;object-fit:cover;border:2px solid ${roleColors[p.cat] || '#38bdf8'};" alt="${p.name}">`;
+      detailCard.querySelector('.card-avatar').innerHTML = `<img src="${p.avatar}" width="44" height="44" style="border-radius:50%;object-fit:cover;border:2px solid ${roleColors[p.cat] || '#507ED3'};" alt="${p.name}">`;
       detailCard.querySelector('.card-name').innerText = p.name;
       detailCard.querySelector('.card-role').innerText = p.role;
       detailCard.querySelector('.card-inst').innerText = p.inst;
@@ -918,7 +918,7 @@ const t = useTranslations(lang);
 
     function showInstCard(inst) {
       if (!detailCard) return;
-      detailCard.querySelector('.card-avatar').innerHTML = `<div style="width:48px;height:48px;background:rgba(15,23,42,0.98);border:2px solid rgba(168,85,247,0.7);border-radius:50%;display:grid;place-items:center;padding:0;overflow:hidden;flex-shrink:0;"><img src="${inst.logo}" width="48" height="48" style="border-radius:50%;object-fit:cover;width:100%;height:100%;" alt="${inst.abbr}"></div>`;
+      detailCard.querySelector('.card-avatar').innerHTML = `<div style="width:48px;height:48px;background:rgba(39,32,28,0.98);border:2px solid rgba(142,151,163,0.7);border-radius:50%;display:grid;place-items:center;padding:0;overflow:hidden;flex-shrink:0;"><img src="${inst.logo}" width="48" height="48" style="border-radius:50%;object-fit:cover;width:100%;height:100%;" alt="${inst.abbr}"></div>`;
       detailCard.querySelector('.card-name').innerText = inst.label;
 
       const roleText = inst.isHost ? 'Host University' : 'Partner Institution';
@@ -926,7 +926,7 @@ const t = useTranslations(lang);
       detailCard.querySelector('.card-inst').innerText = inst.info;
 
       const topicsEl = detailCard.querySelector('.card-topics');
-      topicsEl.innerHTML = `<span class="network-chip" style="border-color:${inst.isHost ? '#38bdf8' : '#a855f7'};color:${inst.isHost ? '#7dd3fc' : '#c084fc'};">${inst.abbr}</span>`;
+      topicsEl.innerHTML = `<span class="network-chip" style="border-color:${inst.isHost ? '#507ED3' : '#8E97A3'};color:${inst.isHost ? '#A3BEF2' : '#C4B9AB'};">${inst.abbr}</span>`;
 
       const papersEl = detailCard.querySelector('.card-papers');
       papersEl.innerHTML = `<h4>Affiliated Collaborators:</h4><ul>${inst.connectedPeople.map(person => `<li>${person}</li>`).join('')}</ul>`;

@@ -79,7 +79,7 @@ export class UniverseEngine {
     this.swarm = new Swarm(this.scene, {
       universe: this.universe,
       primary: palette.primary,
-      accent: palette.accent,
+      accent: palette.sceneAccent ?? palette.accent,
       count: this.quality === 'low' ? 220 : 350,
       offset: new THREE.Vector3(0, 0, 0),
     });

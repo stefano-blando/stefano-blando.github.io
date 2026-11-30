@@ -369,7 +369,7 @@ main {
   font-size: 0.76rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--muted);
 }
 
 .pip {
@@ -514,7 +514,7 @@ h2 {
     display: block;
     padding: 0.95rem 0;
     border-top: 1px solid var(--line);
-    color: var(--gold);
+    color: var(--paper);
     opacity: 1;
     font-size: 0.8rem;
     letter-spacing: 0.12em;
@@ -552,5 +552,5 @@ h2 {
 }
 
 .back-link:hover {
-  color: var(--teal);
+  color: var(--paper);
 }

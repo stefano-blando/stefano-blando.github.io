@@ -147,6 +147,34 @@ export const PRESETS = {
       { primary: '#329577', accent: '#34d399', smoke: '#14382e', scrim: '7, 21, 18' },
     ],
   },
+  /**
+   * caos.blando option 2, "Notte di seppia" (SIDE-QUESTS/caos-blando/docs/brand.md,
+   * decided 2026-11-10: "if adopted, the personal website follows the chosen palette").
+   * Seppia ground, travertino text, ardesia crowd, one vermiglio protagonist.
+   * Measured: paper 13.8:1, dim 9.0, muted 6.3, vermiglio 5.2 on ink (4.8 on raised);
+   * ardesia 3.7 is for lines and particles only, never text.
+   * No per-section retint: one palette everywhere.
+   */
+  'notte-di-seppia': {
+    ink: '#1E1916',
+    paper: '#ECE4D4',
+    primary: '#6B7480',
+    accent: '#EE5D2B',
+    smoke: '#2B2622',
+    pale: '#ECE4D4',
+    muted: '#A39A8F',
+    dim: '#C4B9AB',
+    raised: '#27201C',
+    // The crowd's highlight in the scene. Vermiglio stays out of the crowd:
+    // the brand gives it to one protagonist only (here, the wordmark's dot).
+    sceneAccent: '#CFC5B5',
+    tints: Array.from({ length: 8 }, () => ({
+      primary: '#6B7480',
+      accent: '#CFC5B5',
+      smoke: '#2B2622',
+      scrim: '30, 25, 22',
+    })),
+  },
   'mediterranean-azure': {
     ink: '#06121e',
     paper: '#eaf2fb',
@@ -254,7 +282,7 @@ export const PRESETS = {
   },
 };
 
-export const ACTIVE = 'mediterranean-azure';
+export const ACTIVE = 'notte-di-seppia';
 
 export function getActivePresetKey() {
   if (

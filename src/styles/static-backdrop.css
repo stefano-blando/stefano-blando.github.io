@@ -121,8 +121,8 @@
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--muted);
 }
 
 .tag-row {
@@ -270,8 +270,8 @@
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--muted);
 }
 
 .page-head h1 em {
@@ -344,19 +344,6 @@
 
 
 /* The plate number, set into the corner of the image. */
-.card-index {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 0.3rem 0.6rem;
-  background: rgba(var(--scrim-rgb), 0.86);
-  border-top: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  color: var(--gold);
-}
 
 .card:hover .card-media img {
   filter: grayscale(0) contrast(1.05) brightness(1);
@@ -381,8 +368,8 @@
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--muted);
 }
 
 .card-title {
@@ -440,8 +427,8 @@
   font-family: var(--mono);
   font-size: 0.65rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--muted);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 2;
@@ -477,7 +464,7 @@
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: var(--gold);
+  color: var(--paper);
   text-decoration: none;
   transition: all 180ms ease;
 }
@@ -542,7 +529,7 @@
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--muted);
   padding-top: 0.2rem;
 }
 
@@ -588,11 +575,11 @@
   font-family: var(--mono);
   font-size: 0.76rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .record-type {
-  color: var(--gold);
+  color: var(--muted);
   background: var(--tint);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -637,7 +624,7 @@
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--dim);
   cursor: pointer;
   user-select: none;
@@ -652,7 +639,7 @@
 .abstract-toggle summary::after {
   content: " ↓";
   font-size: 0.8em;
-  color: var(--gold);
+  color: var(--muted);
 }
 
 .abstract-toggle[open] summary::after {
@@ -667,7 +654,7 @@
   margin: 0.65rem 0 0;
   padding: 0.85rem 1.1rem;
   background: rgba(var(--wash-rgb), 0.22);
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--muted);
   border-radius: 0 8px 8px 0;
   font-size: 0.92rem;
   line-height: 1.6;
@@ -703,7 +690,7 @@
   font-family: var(--mono);
   font-size: 0.76rem;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -722,8 +709,8 @@
 
 .filter-chip.is-active {
   background: rgba(var(--gold-rgb), 0.16);
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--paper);
+  color: var(--paper);
   font-weight: 600;
   box-shadow: 0 0 14px rgba(var(--gold-rgb), 0.15);
 }
@@ -765,8 +752,8 @@
   font-family: var(--mono);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--dim);
 }
 
 .cite summary::-webkit-details-marker {
@@ -806,7 +793,7 @@
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   transition:
     border-color 200ms ease,
@@ -850,12 +837,12 @@
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--dim);
 }
 
 .record-doi a {
-  color: var(--gold);
+  color: var(--paper);
   text-decoration: none;
   border-bottom: 1px solid var(--line);
 }
@@ -979,7 +966,7 @@
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--muted);
 }
 
 .cv-heading::after {
@@ -990,7 +977,7 @@
 }
 
 .cv-count {
-  color: var(--gold);
+  color: var(--muted);
 }
 
 /*
@@ -1065,7 +1052,7 @@
 .cv-entry.is-current::before {
   border-color: var(--gold);
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(var(--wash-rgb), 0.55), 0 0 14px var(--gold);
+  box-shadow: 0 0 0 4px rgba(var(--wash-rgb), 0.55);
 }
 
 .cv-when {
@@ -1080,7 +1067,7 @@
 }
 
 .cv-entry.is-current .cv-when {
-  color: var(--gold);
+  color: var(--paper);
 }
 
 .cv-title {
@@ -1121,7 +1108,7 @@
   font-style: normal;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -1146,8 +1133,8 @@
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--teal);
+  text-transform: none;
+  color: var(--muted);
   padding-top: 0.18rem;
 }
 
@@ -1189,7 +1176,7 @@
   top: 0.72em;
   width: 5px;
   height: 1px;
-  background: var(--gold);
+  background: var(--muted);
 }
 
 /* ---- Awards ----------------------------------------------------------- */
@@ -1228,7 +1215,7 @@
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--muted);
   padding-top: 0.2rem;
 }
 
@@ -1335,8 +1322,8 @@ a.award-title:hover {
 }
 
 .tick.is-on {
-  background: var(--gold);
-  box-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+  background: var(--paper);
+  box-shadow: none;
 }
 
 .lang-row {
@@ -1378,8 +1365,8 @@ a.award-title:hover {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--muted);
 }
 
 /* Beside the pair, not above the label it measures. */
@@ -1424,8 +1411,8 @@ a.award-title:hover {
   font-family: var(--mono);
   font-size: 0.76rem;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
+  text-transform: none;
+  color: var(--paper);
 }
 
 /* Below the fold of a phone the rail moves to the edge and the years go back

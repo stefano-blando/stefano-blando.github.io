@@ -364,10 +364,11 @@ export const INSTITUTIONS = {
 };
 
 /** Faculty cyan, post-doc indigo, PhD emerald. */
+/** caos.blando dark categorical slots: lapislazzuli, ocra, porpora (no green: it hides vermiglio for red–green CVD). */
 export const ROLE_COLORS = {
-  "faculty": "#38bdf8",
-  "postdoc": "#818cf8",
-  "phd": "#34d399"
+  "faculty": "#507ED3",
+  "postdoc": "#B8892D",
+  "phd": "#C0558D"
 };
 
 /** Derived, never typed in. */

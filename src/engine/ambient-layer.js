@@ -79,7 +79,7 @@ export class AmbientLayer {
         uTime: { value: 0 },
         uAspect: { value: 1 },
         uTeal: { value: new THREE.Color(palette.smoke) },
-        uGold: { value: new THREE.Color(palette.accent) },
+        uGold: { value: new THREE.Color((palette.sceneAccent ?? palette.accent)) },
         uAmp: { value: 0.12 },
         uZoom: { value: 1 },
       },
@@ -96,8 +96,8 @@ export class AmbientLayer {
 
     this.tintSmoke = new THREE.Color(palette.smoke);
     this.tintTargetSmoke = new THREE.Color(palette.smoke);
-    this.tintAccent = new THREE.Color(palette.accent);
-    this.tintTargetAccent = new THREE.Color(palette.accent);
+    this.tintAccent = new THREE.Color((palette.sceneAccent ?? palette.accent));
+    this.tintTargetAccent = new THREE.Color((palette.sceneAccent ?? palette.accent));
     this.tintDust = new THREE.Color('#ffffff');
     this.tintTargetDust = new THREE.Color('#ffffff');
 
@@ -109,7 +109,7 @@ export class AmbientLayer {
     const colors = new Float32Array(dustCount * 3);
 
     const teal = new THREE.Color(palette.primary);
-    const gold = new THREE.Color(palette.accent);
+    const gold = new THREE.Color((palette.sceneAccent ?? palette.accent));
     const pale = new THREE.Color(palette.pale);
 
     for (let i = 0; i < dustCount; i += 1) {
