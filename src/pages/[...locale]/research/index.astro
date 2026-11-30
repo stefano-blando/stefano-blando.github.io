@@ -50,8 +50,8 @@ const countsFor = (pillar) => [
               </a>
               <span class="index-meta">
                 {[
-                  publicationCount > 0 && `${publicationCount} ${t('research.publications')}`,
-                  projectCount > 0 && `${projectCount} ${t('research.projects')}`,
+                  publicationCount > 0 && `${publicationCount} ${t(publicationCount === 1 ? 'research.publication' : 'research.publications')}`,
+                  projectCount > 0 && `${projectCount} ${t(projectCount === 1 ? 'research.project' : 'research.projects')}`,
                 ]
                   .filter(Boolean)
                   .join(' · ') || t('research.inProgress')}

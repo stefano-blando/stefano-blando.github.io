@@ -17,19 +17,18 @@ const displayTopic = topic || category;
 ---
 
 <article class="card" data-category={category}>
-  <div class="card-media">
-    <a class="card-media-link" href={href} aria-label={title}>
-      {
-        image ? (
+  {/* No picture, no plate: an empty box reads as a broken image. */}
+  {
+    image && (
+      <div class="card-media">
+        <a class="card-media-link" href={href} aria-label={title}>
           <Image src={image} alt="" widths={[420, 840]} sizes="(max-width: 720px) 92vw, 30vw" />
-        ) : (
-          <span class="card-media-empty" aria-hidden="true" />
-        )
-      }
-    </a>
-    <span class="card-index">{String(index).padStart(2, '0')}</span>
-    {displayTopic && <span class="card-topic">{displayTopic}</span>}
-  </div>
+        </a>
+        <span class="card-index">{String(index).padStart(2, '0')}</span>
+        {displayTopic && <span class="card-topic">{displayTopic}</span>}
+      </div>
+    )
+  }
 
   <div class="card-body">
     {kind && <span class="card-kind">{kind}</span>}

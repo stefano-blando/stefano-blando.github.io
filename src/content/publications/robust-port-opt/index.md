@@ -5,7 +5,7 @@ authors:
   - Alessio Farcomeni
 date: '2025-04-04'
 publishDate: '2024-04-04T00:00:00Z'
-type: Preprint / Working Paper
+type: Working paper
 venue: Computational Economics (in review)
 venue_short: Computational Economics (in review)
 abstract: >-

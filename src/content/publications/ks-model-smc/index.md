@@ -11,7 +11,7 @@ authors:
 date: '2026-06-01'
 publishDate: '2026-06-01T00:00:00Z'
 doi: 10.48550/arXiv.2605.10447
-type: Article
+type: Preprint
 venue: arXiv preprint arXiv:2605.10447 (journal version in preparation)
 venue_short: arXiv preprint (2026)
 abstract: >-

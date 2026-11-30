@@ -66,7 +66,9 @@ export const UI = {
     'research.lede':
       'Six connected questions about interacting systems of agents: who acts, where and when, what moves, by which rules, how we know, and why and for whom. Each pillar gathers the papers and the software built around its question.',
     'research.publications': 'publications',
+    'research.publication': 'publication',
     'research.projects': 'projects',
+    'research.project': 'project',
     'research.back': '← All research',
     'research.inProgress': 'Work in progress',
     'research.related': 'Related work',
@@ -215,7 +217,9 @@ export const UI = {
     'research.lede':
       'Sei domande connesse sui sistemi interagenti di agenti: chi agisce, dove e quando, che cosa si muove, con quali regole, come lo sappiamo, perché e per chi. Ogni pilastro raccoglie gli articoli e il software costruiti attorno alla sua domanda.',
     'research.publications': 'pubblicazioni',
+    'research.publication': 'pubblicazione',
     'research.projects': 'progetti',
+    'research.project': 'progetto',
     'research.back': '← Tutta la ricerca',
     'research.inProgress': 'Lavori in corso',
     'research.related': 'Lavori collegati',

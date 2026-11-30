@@ -503,8 +503,10 @@ h2 {
     gap: 0.6rem;
   }
 
-  /* The language moves into the panel, where there is room for the word. */
-  .lang-switch-bar {
+  /* The language moves into the panel, where there is room for the word —
+     and the empty slot goes with it, or it holds MENU off the edge. */
+  .lang-switch-bar,
+  .masthead-tools {
     display: none;
   }
 
