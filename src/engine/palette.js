@@ -155,6 +155,34 @@ export const PRESETS = {
    * ardesia 3.7 is for lines and particles only, never text.
    * No per-section retint: one palette everywhere.
    */
+  /**
+   * "Nebula": colours measured from the desktop wallpaper Stefano picked (ESA/Hubble,
+   * "A stormy stellar nursery"): deep field, blue gas (~29% of the image), umber dust,
+   * ice glow, amber stars. Cool gas against warm dust is what makes it read as colour;
+   * it maps onto the brand's lapislazzuli + ocra pair (caos.blando option 6).
+   * Measured on ink / raised: paper 15.2 / 12.9, dim 10.2 / 8.6, muted 6.9 / 5.8,
+   * amber 8.5 / 7.2. Blue gas (primary) 3.7 is for lines and particles only.
+   */
+  nebula: {
+    ink: '#18181B',
+    paper: '#E8EEF5',
+    primary: '#5B7590',
+    accent: '#F0A35E',
+    smoke: '#3A2A20',
+    pale: '#E8EEF5',
+    muted: '#93A3B5',
+    dim: '#B7C6D6',
+    raised: '#1F2733',
+    sceneAccent: '#F0A35E',
+    // The blue gas as an area, not a line: the backdrop's clouds.
+    gas: '#384C62',
+    tints: Array.from({ length: 8 }, () => ({
+      primary: '#5B7590',
+      accent: '#F0A35E',
+      smoke: '#3A2A20',
+      scrim: '24, 24, 27',
+    })),
+  },
   'notte-di-seppia': {
     ink: '#1E1916',
     paper: '#ECE4D4',
@@ -282,7 +310,7 @@ export const PRESETS = {
   },
 };
 
-export const ACTIVE = 'notte-di-seppia';
+export const ACTIVE = 'nebula';
 
 export function getActivePresetKey() {
   if (

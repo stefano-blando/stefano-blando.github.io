@@ -29,6 +29,7 @@ function block(selector, colours, { lineAlpha, tintAlpha }) {
   const [pr, pg, pb] = rgb(colours.primary);
   const [ir, ig, ib] = rgb(colours.ink);
   const [sr, sg, sb] = rgb(colours.smoke);
+  const [gr, gg, gb] = rgb(colours.gas ?? colours.smoke);
 
   return `${selector} {
   --ink: ${colours.ink};
@@ -42,6 +43,7 @@ function block(selector, colours, { lineAlpha, tintAlpha }) {
   --tint: rgba(${pr}, ${pg}, ${pb}, ${tintAlpha});
   --scrim-rgb: ${ir}, ${ig}, ${ib};
   --wash-rgb: ${sr}, ${sg}, ${sb};
+  --gas-rgb: ${gr}, ${gg}, ${gb};
   --veil: rgba(${ir}, ${ig}, ${ib}, 0.88);
   --veil-mid: rgba(${ir}, ${ig}, ${ib}, 0.55);
   --veil-soft: rgba(${ir}, ${ig}, ${ib}, 0);

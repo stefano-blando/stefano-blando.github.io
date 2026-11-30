@@ -12,9 +12,13 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* Gas and dust, as in the wallpaper the palette was measured from: blue
+     clouds as areas, umber between them. */
   background:
-    radial-gradient(120% 90% at 78% 12%, rgba(var(--wash-rgb), 0.38), transparent 64%),
-    radial-gradient(90% 70% at 12% 88%, rgba(var(--wash-rgb), 0.24), transparent 60%),
+    radial-gradient(70% 55% at 82% 14%, rgba(var(--gas-rgb), 0.55), transparent 70%),
+    radial-gradient(55% 50% at 8% 62%, rgba(var(--gas-rgb), 0.38), transparent 72%),
+    radial-gradient(60% 45% at 48% 38%, rgba(var(--wash-rgb), 0.45), transparent 70%),
+    radial-gradient(80% 60% at 70% 100%, rgba(var(--wash-rgb), 0.5), transparent 70%),
     var(--ink);
 }
 
@@ -271,7 +275,7 @@
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: none;
-  color: var(--muted);
+  color: var(--gold);
 }
 
 .page-head h1 em {
@@ -369,7 +373,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: none;
-  color: var(--muted);
+  color: var(--gold);
 }
 
 .card-title {
@@ -529,7 +533,7 @@
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--gold);
   padding-top: 0.2rem;
 }
 
@@ -709,8 +713,8 @@
 
 .filter-chip.is-active {
   background: rgba(var(--gold-rgb), 0.16);
-  border-color: var(--paper);
-  color: var(--paper);
+  border-color: var(--gold);
+  color: var(--gold);
   font-weight: 600;
   box-shadow: 0 0 14px rgba(var(--gold-rgb), 0.15);
 }
@@ -1215,7 +1219,7 @@
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--gold);
   padding-top: 0.2rem;
 }
 
