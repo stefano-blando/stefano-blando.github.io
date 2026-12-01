@@ -271,6 +271,52 @@ function surface(r, col) {
 // ---- which page gets which figure ----
 // Only pages whose current cover is AI-generated art. Real pictures stay.
 // `seed` lets a post share its paper's figure.
+// ---- 12. textual statistics: correspondence analysis of a words × rating-class lexical table ----
+const POS = ['clean', 'friendly', 'excellent', 'comfortable', 'helpful', 'quiet', 'spacious', 'perfect', 'lovely', 'recommend', 'welcoming', 'great'];
+const NEG = ['dirty', 'noisy', 'rude', 'broken', 'smell', 'cold', 'worst', 'refund', 'tiny', 'waited', 'stained', 'never'];
+const NEU = ['room', 'staff', 'breakfast', 'location', 'bed', 'price', 'bathroom', 'view', 'pool', 'parking', 'station', 'wifi', 'shower', 'night', 'street', 'reception'];
+function textCA(r, col) {
+  const words = [...POS.map((w) => [w, 0.75]), ...NEG.map((w) => [w, -0.75]), ...NEU.map((w) => [w, 0])];
+  const K = 5, cats = Array.from({ length: K }, (_, k) => -1 + (2 * k) / (K - 1));
+  const pois = (l) => { if (l > 30) return Math.max(0, Math.round(l + Math.sqrt(l) * gauss(r))); let n = 0, p = 1; const L = Math.exp(-l); do { n++; p *= r(); } while (p > L); return n - 1; };
+  const N = words.map(([, t], i) => { const tw = t + 0.25 * gauss(r), base = 900 / (1 + i * 0.35 + 6 * r()); return cats.map((s) => pois(base * Math.exp(2.4 * tw * s - 1.2 * s * s * Math.abs(tw)) / K)); });
+  const n = N.flat().reduce((a, b) => a + b, 0), rs = N.map((row) => row.reduce((a, b) => a + b, 0) / n), cs = cats.map((_, k) => N.reduce((a, row) => a + row[k], 0) / n);
+  const S = N.map((row, i) => row.map((x, k) => (x / n - rs[i] * cs[k]) / Math.sqrt(rs[i] * cs[k])));
+  // eigen-decomposition of S'S (K × K) by Jacobi rotations
+  const A = cats.map((_, a) => cats.map((_, b) => S.reduce((acc, row) => acc + row[a] * row[b], 0))), V = cats.map((_, a) => cats.map((_, b) => +(a === b)));
+  for (let sweep = 0; sweep < 60; sweep++) for (let p = 0; p < K; p++) for (let q = p + 1; q < K; q++) {
+    if (Math.abs(A[p][q]) < 1e-15) continue;
+    const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th);
+    for (let k = 0; k < K; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq; }
+    for (let k = 0; k < K; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk; }
+    for (let k = 0; k < K; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; }
+  }
+  const ord = cats.map((_, k) => k).sort((a, b) => A[b][b] - A[a][a]), ev = ord.map((k) => A[k][k]), tot = ev.reduce((a, b) => a + Math.max(0, b), 0);
+  const ax = ord.slice(0, 2), Fw = S.map((row, i) => ax.map((k) => row.reduce((acc, x, j) => acc + x * V[j][k], 0) / Math.sqrt(rs[i])));
+  const Gc = cats.map((_, j) => ax.map((k, d) => (V[j][k] * Math.sqrt(ev[d])) / Math.sqrt(cs[j])));
+  if (Gc[K - 1][0] < Gc[0][0]) { Fw.forEach((p) => (p[0] *= -1)); Gc.forEach((p) => (p[0] *= -1)); } // rating 5 to the right
+  if (Gc[2][1] > Gc[0][1]) { Fw.forEach((p) => (p[1] *= -1)); Gc.forEach((p) => (p[1] *= -1)); } // arch opens downward on screen
+  const all = [...Fw, ...Gc], mx = Math.max(...all.map((p) => Math.abs(p[0]))), my = Math.max(...all.map((p) => Math.abs(p[1]))), sc = Math.min(620 / mx, 330 / my);
+  const X = (x) => W / 2 + x * sc, Y = (y) => H / 2 - y * sc;
+  let s = `<path d="M${X(0)},110V890M150,${Y(0)}H1450" stroke="${C.dim}" stroke-width="2" stroke-dasharray="6 10"/>`;
+  s += `<path d="${poly(Gc.map(([x, y]) => [X(x), Y(y)]))}" fill="none" stroke="${col}" stroke-width="4" stroke-opacity="0.7"/>`;
+  Fw.forEach(([x, y], i) => { const fr = N[i].reduce((a, b) => a + b, 0) / n; s += `<circle cx="${f(X(x))}" cy="${f(Y(y))}" r="${f(4 + 60 * Math.sqrt(fr))}" fill="${C.mid}" fill-opacity="0.55"/>`; });
+  // labels: most frequent words first, right of the point or else left, skipped when they would collide
+  const boxes = Gc.map(([x, y]) => [X(x) - 26, Y(y) - 26, X(x) + 26, Y(y) + 26]), hit = (b) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const dots = Fw.map(([x, y], j) => { const rr = 4 + 60 * Math.sqrt(N[j].reduce((u, v) => u + v, 0) / n); return [j, [X(x) - rr, Y(y) - rr, X(x) + rr, Y(y) + rr]]; });
+  const byFreq = Fw.map((_, i) => i).sort((a, b) => N[b].reduce((u, v) => u + v, 0) - N[a].reduce((u, v) => u + v, 0));
+  for (const i of byFreq) {
+    const [x, y] = Fw[i], w = 14.5 * words[i][0].length, px = X(x), py = Y(y);
+    for (const [tx, anchor, b] of [[px + 14, 'start', [px + 12, py - 16, px + 16 + w, py + 12]], [px - 14, 'end', [px - 16 - w, py - 16, px - 12, py + 12]]]) {
+      if (hit(b) || dots.some(([j, o]) => j !== i && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue;
+      boxes.push(b); s += `<text x="${f(tx)}" y="${f(py + 8)}" text-anchor="${anchor}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="24" fill="${C.mid}">${words[i][0]}</text>`; break;
+    }
+  }
+  Gc.forEach(([x, y], k) => { s += `<circle cx="${f(X(x))}" cy="${f(Y(y))}" r="22" fill="${col}" stroke="${C.ground}" stroke-width="4"/><text x="${f(X(x))}" y="${f(Y(y) + 9)}" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="26" font-weight="700" fill="${C.ground}">${k + 1}</text>`; });
+  const pct = (d) => Math.round((100 * ev[d]) / tot);
+  return { svg: frame(s), cap: `correspondence analysis · simulated lexical table, ${words.length} words × ${K} rating classes · axes 1–2: ${pct(0)}% and ${pct(1)}% of inertia` };
+}
+
 const FIGURES = {
   'projects/advanced-recommender-system': { fn: matrix, pillar: 'side' },
   'projects/ai-photo-editor': { fn: segmentation, pillar: 'side' },
@@ -289,7 +335,7 @@ const FIGURES = {
   'blog/aisola-2026-acceptance': { fn: crowd, pillar: 'trust', seed: 'publications/agentic-llm-formalization' },
   'blog/mars-etaps-2026-acceptance': { fn: smcRuns, pillar: 'trust', seed: 'publications/island-model-smc' },
   'blog/microsoft-ai-dev-days-risksentinel': { fn: (r, c) => network(r, c, 'contagion'), pillar: 'flows' },
-  'blog/cultore-della-materia-tor-vergata': { fn: robust, pillar: 'trust' },
+  'blog/cultore-della-materia-tor-vergata': { fn: textCA, pillar: 'trust' },
   'publications/island-model-smc': { fn: smcRuns, pillar: 'trust' },
   'publications/agentic-llm-formalization': { fn: crowd, pillar: 'trust' },
 };
