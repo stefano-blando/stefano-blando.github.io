@@ -58,5 +58,25 @@
   "blog/aisola-2026-acceptance": {
     "pillar": "trust",
     "caption": "fig. · 300 agents · 3 types · 160 steps · seed 586"
+  },
+  "blog/mars-etaps-2026-acceptance": {
+    "pillar": "trust",
+    "caption": "fig. · 70 simulation runs · mean and 95% interval · seed 918"
+  },
+  "blog/microsoft-ai-dev-days-risksentinel": {
+    "pillar": "flows",
+    "caption": "fig. · 120 nodes · 256 links · cascade reaches 41 · seed 769"
+  },
+  "blog/cultore-della-materia-tor-vergata": {
+    "pillar": "trust",
+    "caption": "fig. · 9% contamination · OLS slope 0.70 vs Huber 0.79 (true 0.80) · seed 720"
+  },
+  "publications/island-model-smc": {
+    "pillar": "trust",
+    "caption": "fig. · 70 simulation runs · mean and 95% interval · seed 918"
+  },
+  "publications/agentic-llm-formalization": {
+    "pillar": "trust",
+    "caption": "fig. · 300 agents · 3 types · 160 steps · seed 586"
   }
 }

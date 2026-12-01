@@ -287,6 +287,11 @@ const FIGURES = {
   'projects/risk-sentinel': { fn: (r, c) => network(r, c, 'contagion'), pillar: 'flows' },
   'projects/robust-portfolio-optimization': { fn: robust, pillar: 'trust' },
   'blog/aisola-2026-acceptance': { fn: crowd, pillar: 'trust', seed: 'publications/agentic-llm-formalization' },
+  'blog/mars-etaps-2026-acceptance': { fn: smcRuns, pillar: 'trust', seed: 'publications/island-model-smc' },
+  'blog/microsoft-ai-dev-days-risksentinel': { fn: (r, c) => network(r, c, 'contagion'), pillar: 'flows' },
+  'blog/cultore-della-materia-tor-vergata': { fn: robust, pillar: 'trust' },
+  'publications/island-model-smc': { fn: smcRuns, pillar: 'trust' },
+  'publications/agentic-llm-formalization': { fn: crowd, pillar: 'trust' },
 };
 
 function findChrome() {
