@@ -338,6 +338,7 @@ const FIGURES = {
   'blog/cultore-della-materia-tor-vergata': { fn: textCA, pillar: 'trust' },
   'publications/island-model-smc': { fn: smcRuns, pillar: 'trust' },
   'publications/agentic-llm-formalization': { fn: crowd, pillar: 'trust' },
+  'publications/tdl-challenge-2026': { fn: (r, c) => network(r, c, 'communities'), pillar: 'world' },
 };
 
 function findChrome() {

@@ -37,7 +37,7 @@
         0.0203
       ],
       "accent": "#a8c3f0",
-      "count": 2
+      "count": 3
     },
     {
       "id": "flows",
@@ -169,9 +169,9 @@
       ],
       "href": "/projects/network-crash-prediction/",
       "position": [
-        1.8351,
-        -0.2227,
-        0.3256
+        1.8638,
+        -0.1067,
+        0.1954
       ]
     },
     {
@@ -378,9 +378,9 @@
       ],
       "href": "/publications/network-crash-prediction/",
       "position": [
-        1.3905,
-        -0.6636,
-        -0.5109
+        1.3299,
+        -0.8521,
+        0.3742
       ]
     },
     {
@@ -400,6 +400,25 @@
         -1.5373,
         0.2372,
         -0.3322
+      ]
+    },
+    {
+      "id": "publication/tdl-challenge-2026",
+      "cluster": "world",
+      "kind": "publication",
+      "title": "Topological Deep Learning Challenge 2026: Bridging the Gap",
+      "summary": "Published at TAG-DS 2026 (PMLR 334, open access), this community benchmark compares GNNs and Topological Neural Networks in TopoBench; includes my Wasserstein Hypergraph Neural Network (WHNN) contribution (PR #417).",
+      "tags": [
+        "Topological Deep Learning",
+        "Graph Neural Networks",
+        "Higher-Order Networks",
+        "Hypergraphs"
+      ],
+      "href": "/publications/tdl-challenge-2026/",
+      "position": [
+        1.596,
+        -0.3745,
+        -0.3674
       ]
     }
   ],

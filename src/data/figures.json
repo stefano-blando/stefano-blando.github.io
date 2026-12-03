@@ -78,5 +78,9 @@
   "publications/agentic-llm-formalization": {
     "pillar": "trust",
     "caption": "fig. · 300 agents · 3 types · 160 steps · seed 586"
+  },
+  "publications/tdl-challenge-2026": {
+    "pillar": "world",
+    "caption": "fig. · 120 nodes · 265 links · 4 communities · seed 114"
   }
 }

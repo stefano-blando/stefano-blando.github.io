@@ -144,6 +144,8 @@
           level: 5
         - label: R
           level: 5
+        - label: Rust
+          level: 3
         - label: MATLAB
           level: 4
         - label: SQL e SAS
@@ -230,6 +232,8 @@
         - label: Cluster HPC e SLURM (CINECA Leonardo)
           level: 4
         - label: Calcolo su GPU
+          level: 4
+        - label: Docker
           level: 4
         - label: MLOps / LLMOps
           level: 4
