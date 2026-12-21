@@ -47,3 +47,15 @@ test('a missing key fails loudly rather than rendering blank', () => {
   const t = useTranslations('en');
   assert.throws(() => t('nav.nonexistent'), /missing translation: en\.nav\.nonexistent/);
 });
+
+test('the research programme introduces three ambitions in both languages', () => {
+  for (const lang of LANGS) {
+    const t = useTranslations(lang);
+    const titles = ['build', 'understand', 'evaluate'].map((key) => {
+      assert.ok(t(`research.${key}.body`).trim());
+      return t(`research.${key}.title`);
+    });
+    assert.equal(new Set(titles).size, 3);
+    assert.ok(t('research.pillars').trim());
+  }
+});

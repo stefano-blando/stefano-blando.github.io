@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { buildPages } from '../../engine/pages.js';
-import { useTranslations, localise } from '../../i18n/ui.js';
+import { AMBITIONS, useTranslations, localise } from '../../i18n/ui.js';
 import { localePaths, alternatesFor } from '../../i18n/routes.js';
 
 export function getStaticPaths() {
@@ -27,11 +27,8 @@ const PAGES = buildPages();
 
 const STATION_META = {
   research: {
-    kicker: '01 / 06 · RESEARCH PILLARS',
-    facets: {
-      en: ['Agents', 'World', 'Flows', 'Rules', 'Trust', 'Purpose'],
-      it: ['Agenti', 'Mondo', 'Flussi', 'Regole', 'Affidabilità', 'Scopo'],
-    },
+    kicker: `01 / 06 · ${t('research.programme').toLocaleUpperCase(lang)}`,
+    facets: { [lang]: AMBITIONS.map((key) => t(`research.${key}.title`)) },
   },
   projects: {
     kicker: '02 / 06 · COMPUTATIONAL SYSTEMS',
@@ -229,7 +226,7 @@ const person = {
                 )}
                 <h2 class="station-title">{t(`nav.${page.key}`)}</h2>
                 {STATION_META[page.key]?.facets?.[lang] && (
-                  <ul class="station-facets" aria-label="Key areas">
+                  <ul class="station-facets" aria-label={t(`nav.${page.key}`)}>
                     {STATION_META[page.key].facets[lang].map((facet) => (
                       <li>{facet}</li>
                     ))}

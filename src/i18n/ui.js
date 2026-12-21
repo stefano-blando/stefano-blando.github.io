@@ -11,6 +11,7 @@
  */
 
 export const LANGS = ['en', 'it'];
+export const AMBITIONS = ['build', 'understand', 'evaluate'];
 export const DEFAULT_LANG = 'en';
 
 /** `/projects/` in English, `/it/projects/` in Italian. */
@@ -43,10 +44,10 @@ export const UI = {
 
     'home.title': 'Stefano Blando — AI Researcher & PhD Candidate',
     'home.description':
-      "PhD candidate in AI at Scuola Superiore Sant'Anna and University of Pisa. Economies, markets and the climate as interacting systems of agents, modeled bottom-up from data and tested for what they can be trusted to say.",
+      "PhD candidate in AI at Scuola Superiore Sant’Anna and the University of Pisa. I build agent-based models to study economic networks, learning and policy.",
     'home.role': 'PhD Candidate · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
-      'Economies, markets, the climate and society as interacting systems of agents, modeled bottom-up from data and tested for what they can be trusted to say.',
+      "I build agent-based models of the economy to study how households and firms learn from one another, how shocks spread through economic networks, and what policy can change.",
     'home.scroll': 'Scroll',
     'home.contact': 'Contact',
     'home.profiles': 'Profiles',
@@ -61,10 +62,18 @@ export const UI = {
 
     'research.title': 'Research — Stefano Blando',
     'research.description':
-      'Six research pillars: agents, world, flows, rules, trust and purpose.',
+      "Agent-based models of the economy: how they are built from data, how behaviour and shocks spread through economic networks, and which policy conclusions stand up to the evidence.",
     'research.heading': 'Research',
     'research.lede':
-      'Six connected questions about interacting systems of agents: who acts, where and when, what moves, by which rules, how we know, and why and for whom. Each pillar gathers the papers and the software built around its question.',
+      "I study economies as networks of interacting agents. I build agent-based models grounded in data, use them to trace how behaviour and shocks spread across those networks, and test which policy conclusions stand up to the evidence.",
+    'research.programme': 'Research programme',
+    'research.build.title': 'Build economic worlds',
+    'research.build.body': 'Agent-based models grounded in data, in which households, firms and banks are linked by several networks at once: employment, ownership, trade and credit. A single agent can hold several roles, one in each layer.',
+    'research.understand.title': 'Understand how they evolve',
+    'research.understand.body': 'How agents form expectations by learning from one another, and how the overlap between trade, credit and information networks decides whether a shock is amplified or absorbed.',
+    'research.evaluate.title': 'Evaluate interventions',
+    'research.evaluate.body': 'Which models fit the data, and whether their policy conclusions hold when agents learn in different ways, so that who bears the cost of an intervention does not hinge on a single modelling choice.',
+    'research.pillars': 'Research by theme',
     'research.publications': 'publications',
     'research.publication': 'publication',
     'research.projects': 'projects',
@@ -190,10 +199,10 @@ export const UI = {
 
     'home.title': 'Stefano Blando — Ricercatore in IA e dottorando',
     'home.description':
-      "Dottorando in IA alla Scuola Superiore Sant'Anna e Università di Pisa. Economie, mercati e clima come sistemi interagenti di agenti, modellati dal basso a partire dai dati e verificati in ciò che possono dire in modo affidabile.",
+      "Dottorando in IA alla Scuola Superiore Sant’Anna e all’Università di Pisa. Sviluppo modelli ad agenti per studiare reti economiche, apprendimento e politiche pubbliche.",
     'home.role': 'Dottorando · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
-      'Economie, mercati, clima e società come sistemi interagenti di agenti, modellati dal basso a partire dai dati e verificati in ciò che possono dire in modo affidabile.',
+      "Sviluppo modelli ad agenti dell’economia per studiare come famiglie e imprese imparano le une dalle altre, come gli shock si propagano nelle reti economiche e che cosa può cambiare la politica economica.",
     'home.scroll': 'Scorri',
     'home.contact': 'Contatti',
     'home.profiles': 'Profili',
@@ -208,10 +217,18 @@ export const UI = {
 
     'research.title': 'Ricerca — Stefano Blando',
     'research.description':
-      'Sei pilastri di ricerca: agenti, mondo, flussi, regole, affidabilità e scopo.',
+      "Modelli ad agenti dell’economia: come si costruiscono a partire dai dati, come comportamenti e shock si diffondono nelle reti economiche e quali conclusioni di politica economica reggono alla prova dei dati.",
     'research.heading': 'Ricerca',
     'research.lede':
-      'Sei domande connesse sui sistemi interagenti di agenti: chi agisce, dove e quando, che cosa si muove, con quali regole, come lo sappiamo, perché e per chi. Ogni pilastro raccoglie gli articoli e il software costruiti attorno alla sua domanda.',
+      "Studio le economie come reti di agenti che interagiscono. Sviluppo modelli ad agenti basati sui dati, li uso per seguire come comportamenti e shock si diffondono in queste reti e verifico quali conclusioni di politica economica reggono alla prova empirica.",
+    'research.programme': 'Programma di ricerca',
+    'research.build.title': 'Costruire mondi economici',
+    'research.build.body': 'Modelli ad agenti basati sui dati, in cui famiglie, imprese e banche sono collegate da più reti contemporaneamente: lavoro, proprietà, commercio e credito. Uno stesso agente può avere più ruoli, uno in ciascuno strato.',
+    'research.understand.title': 'Capire come evolvono',
+    'research.understand.body': 'Come gli agenti formano le aspettative imparando gli uni dagli altri, e come la sovrapposizione tra reti commerciali, creditizie e informative determina se uno shock viene amplificato o assorbito.',
+    'research.evaluate.title': 'Valutare gli interventi',
+    'research.evaluate.body': 'Quali modelli sono coerenti con i dati, e se le loro conclusioni di politica economica reggono quando gli agenti imparano in modi diversi, così che la risposta a chi sostiene il costo di un intervento non dipenda da una singola scelta di modellazione.',
+    'research.pillars': 'Ricerca per tema',
     'research.publications': 'pubblicazioni',
     'research.publication': 'pubblicazione',
     'research.projects': 'progetti',

@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import pillars from '../../../data/pillars.json';
 import { collectionFor } from '../../../i18n/content.js';
-import { useTranslations, localise } from '../../../i18n/ui.js';
+import { AMBITIONS, useTranslations, localise } from '../../../i18n/ui.js';
 import { localePaths, alternatesFor } from '../../../i18n/routes.js';
 
 export function getStaticPaths() {
@@ -36,6 +36,16 @@ const countsFor = (pillar) => [
     <h1>{t('research.heading')}</h1>
     <p class="page-lede">{t('research.lede')}</p>
 
+    <ol class="ambitions" aria-label={t('research.programme')}>
+      {AMBITIONS.map((key) => (
+        <li>
+          <h2>{t(`research.${key}.title`)}</h2>
+          <p>{t(`research.${key}.body`)}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="themes">{t('research.pillars')}</h2>
     <ul class="index-list">
       {
         pillars.map((pillar) => {
@@ -68,3 +78,45 @@ const countsFor = (pillar) => [
     </ul>
   </main>
 </Base>
+
+<style>
+  .ambitions {
+    margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+    padding: 0;
+    list-style: none;
+    counter-reset: ambition;
+    border-bottom: 1px solid var(--line);
+  }
+  .ambitions li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: 0.6rem 1.25rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    counter-increment: ambition;
+  }
+  .ambitions li::before {
+    content: counter(ambition, upper-roman);
+    color: var(--gold);
+    font: 0.88rem/1.85 var(--mono);
+  }
+  .ambitions h2, .themes {
+    margin: 0;
+    color: var(--paper);
+    font: 600 1.25rem/1.35 var(--sans);
+    text-wrap: balance;
+  }
+  .ambitions p {
+    margin: 0;
+    color: var(--dim);
+    line-height: 1.65;
+  }
+  .themes {
+    font-size: 1.6rem;
+    margin-bottom: 1.3rem;
+  }
+  @media (max-width: 46rem) {
+    .ambitions li { grid-template-columns: 1.6rem 1fr; column-gap: 0.5rem; }
+    .ambitions p { grid-column: 2; }
+  }
+</style>
