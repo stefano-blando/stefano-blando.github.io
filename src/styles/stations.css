@@ -206,8 +206,8 @@ body[data-scene='off'] .journey-rail {
 .hero-portrait {
   display: block;
   width: clamp(8.4rem, 12vw, 12rem);
-  /* The circle is cut by the CSS, not by the file: the source is 755×744, so
-     a cover crop takes eleven pixels off the width rather than letting an
+  /* The circle is cut by the CSS, not by the file: the source is 480×473, so
+     a cover crop takes a few pixels off the width rather than letting an
      ellipse pass for a circle. */
   aspect-ratio: 1;
   height: auto;
