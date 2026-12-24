@@ -1,0 +1,189 @@
+/*
+ * Reading pages, 2 of 4: index lists, tag rows, year headings, prose and the
+ * back link. After base.css, before components.css.
+ */
+
+.index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.index-list > li {
+  padding: 1.6rem 1.8rem;
+  background: rgba(var(--scrim-rgb), 0.45);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 250ms ease;
+}
+
+.index-list > li:hover {
+  background: rgba(var(--scrim-rgb), 0.75);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
+}
+
+.index-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+.index-title {
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 1.28rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.35;
+  transition: color 200ms ease;
+}
+
+.index-summary {
+  color: var(--dim);
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.index-list a:hover .index-title {
+  color: var(--gold);
+}
+
+.index-meta {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-row li {
+  padding: 0.22rem 0.65rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.year-heading {
+  margin: 3rem 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+/*
+ * Rendered Markdown bodies. A measure of about 34rem and generous leading:
+ * these pages are the only place on the site where somebody reads more than
+ * three sentences at a stretch.
+ */
+.prose {
+  max-width: 36rem;
+  margin: 2rem 0 3rem;
+  color: var(--dim);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.prose h2,
+.prose h3 {
+  margin: 2.6rem 0 0.9rem;
+  color: var(--paper);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 { font-size: 1.55rem; }
+.prose h3 { font-size: 1.24rem; }
+.prose p { margin: 0 0 1.2rem; }
+
+.prose strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose a:hover { border-color: var(--gold); }
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.2rem;
+}
+
+.prose li { margin: 0 0 0.45rem; }
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.6rem 0;
+  border: 1px solid var(--line);
+}
+
+.prose code {
+  padding: 0.1rem 0.35rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  font-size: 0.86em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.prose blockquote {
+  margin: 1.6rem 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.back-link { margin-top: 3rem; }
+
+.back-link a {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.back-link a:hover { color: var(--gold); }

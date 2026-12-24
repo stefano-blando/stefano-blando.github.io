@@ -1,0 +1,52 @@
+/*
+ * Reading pages, 4 of 4, last so that print wins: every declaration here is
+ * !important or a property no screen rule sets.
+ */
+
+/* Print: the reading, in ink on paper. The backdrop, the nav and the live
+   figures have nothing to say on a page; a cited link keeps its address. */
+@media print {
+  :root,
+  html[data-theme] {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .static-backdrop,
+  .masthead,
+  .site-footer,
+  .skip-link,
+  .journey-rail,
+  .cite-copy,
+  .back-link,
+  [data-widget],
+  [data-widget] + .figure-caption,
+  canvas {
+    display: none !important;
+  }
+  .page,
+  .page * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  img,
+  figure,
+  pre {
+    break-inside: avoid;
+  }
+}
