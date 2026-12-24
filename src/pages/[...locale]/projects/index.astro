@@ -1,4 +1,5 @@
 ---
+import { byDateDesc } from '../../../lib/sort.js';
 import Base from '../../../layouts/Base.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import { coverFor } from '../../../lib/covers.js';
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const projects = (await collectionFor('projects', lang)).sort((a, b) => b.data.date - a.data.date);
+const projects = (await collectionFor('projects', lang)).sort(byDateDesc);
 
 /**
  * The bundle images, keyed by slug. They sit beside their Markdown rather than

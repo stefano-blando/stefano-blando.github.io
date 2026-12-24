@@ -1,4 +1,5 @@
 ---
+import { byDateDesc } from '../../../lib/sort.js';
 import Base from '../../../layouts/Base.astro';
 import { citationFor } from '../../../lib/citation.js';
 import { collectionFor } from '../../../i18n/content.js';
@@ -12,9 +13,7 @@ export function getStaticPaths() {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const publications = (await collectionFor('publications', lang)).sort(
-  (a, b) => b.data.date - a.data.date,
-);
+const publications = (await collectionFor('publications', lang)).sort(byDateDesc);
 
 const BIBS = import.meta.glob('../../../content/publications/*/cite.bib', {
   query: '?raw',

@@ -1,3 +1,4 @@
+import { byDateDesc } from '../lib/sort.js';
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
@@ -8,7 +9,7 @@ import { getCollection } from 'astro:content';
  * English at `/rss.xml`, Italian at `/it/rss.xml` — see `it/rss.xml.js`.
  */
 export async function feed(context, { collection, lang, title, description, path }) {
-  const posts = (await getCollection(collection)).sort((a, b) => b.data.date - a.data.date);
+  const posts = (await getCollection(collection)).sort(byDateDesc);
 
   return rss({
     title,

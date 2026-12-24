@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import pillars from '../../../data/pillars.json';
 import { collectionFor } from '../../../i18n/content.js';
+import { byDateDesc } from '../../../lib/sort.js';
 import { useTranslations, localise } from '../../../i18n/ui.js';
 import { localePaths, alternatesFor } from '../../../i18n/routes.js';
 
@@ -13,13 +14,14 @@ const { lang, pillar } = Astro.props;
 const t = useTranslations(lang);
 
 /* The works in this pillar, in the language being read: publications declare
-   their pillar, the pillar names its projects. */
-const publications = (await collectionFor('publications', lang)).filter(
-  (entry) => entry.data.pillar === pillar.id,
-);
-const projects = (await collectionFor('projects', lang)).filter((entry) =>
-  pillar.projects.includes(entry.id),
-);
+   their pillar, the pillar names its projects. Newest first, as on the index
+   pages, rather than in whatever order the content loader returns. */
+const publications = (await collectionFor('publications', lang))
+  .filter((entry) => entry.data.pillar === pillar.id)
+  .sort(byDateDesc);
+const projects = (await collectionFor('projects', lang))
+  .filter((entry) => pillar.projects.includes(entry.id))
+  .sort(byDateDesc);
 
 const sections = [
   { heading: t('nav.publications'), base: '/publications/', entries: publications },

@@ -1,3 +1,4 @@
+import { byDateDesc } from '../lib/sort.js';
 import { getCollection } from 'astro:content';
 import { citationFor } from '../lib/citation.js';
 
@@ -13,7 +14,7 @@ const BIBS = import.meta.glob('../content/publications/*/cite.bib', {
 });
 
 export async function GET() {
-  const entries = (await getCollection('publications')).sort((a, b) => b.data.date - a.data.date);
+  const entries = (await getCollection('publications')).sort(byDateDesc);
   const body = entries
     .map((entry) => citationFor(entry.data, BIBS[`../content/publications/${entry.id}/cite.bib`] ?? null))
     .filter(Boolean)

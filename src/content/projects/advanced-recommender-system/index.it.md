@@ -32,7 +32,7 @@ Sintesi delle performance:
 
 | Stage | NDCG@5 Score | Improvement vs Baseline |
 | :--- | :--- | :--- |
-| **Baseline Model** | 0.5030 | -- |
+| **Baseline Model** | 0.5030 | — |
 | **Best Single Model** | 0.6838 | +35.94% |
 | **Best Ensemble** | **0.6852** | **+36.23%** |
 

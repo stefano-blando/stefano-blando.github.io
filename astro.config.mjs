@@ -111,5 +111,17 @@ export default defineConfig({
   build: { inlineStylesheets: 'auto' },
   integrations: [sitemap()],
   redirects: getLegacyRedirects(),
-  vite: { plugins: [diagnosticsSink()] },
+  /*
+   * The browser floor Astro 5 built for (Vite 6's default). Vite 8 raised it
+   * to Safari 16.4 and, among other things, minifies `max-width` media queries
+   * into range syntax that Safari 15 ignores: phones still on iOS 15 would get
+   * the desktop layout. Raise this deliberately, not as a side effect.
+   */
+  vite: {
+    plugins: [diagnosticsSink()],
+    build: {
+      target: ['edge88', 'firefox78', 'chrome87', 'safari14'],
+      cssTarget: ['edge88', 'firefox78', 'chrome87', 'safari14'],
+    },
+  },
 });
