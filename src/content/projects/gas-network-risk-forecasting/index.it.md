@@ -1,6 +1,7 @@
 ---
 title: Previsione del Rischio nelle Reti Gas
 date: '2024-11-01'
+category: competition
 summary: >-
   Progetto da secondo posto in hackathon per la previsione del rischio di perdite gas, usando
   feature geospaziali-temporali, data augmentation sintetica e interpretabilita basata su SHAP.

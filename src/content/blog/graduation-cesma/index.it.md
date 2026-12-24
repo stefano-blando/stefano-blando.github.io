@@ -20,7 +20,7 @@ Lunedì **2 Febbraio 2026**, ho conseguito il **Master di II Livello in Customer
 
 ### Tesi e Metodologia
 
-La mia tesi, intitolata **"Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets"**, applica Graph Neural Networks e la teoria delle reti complesse per identificare indicatori precoci di contagio e instabilità nei mercati finanziari.
+La mia tesi, intitolata **"Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies"**, applica Graph Neural Networks e la teoria delle reti complesse per identificare indicatori precoci di contagio e instabilità nei mercati finanziari.
 
 Questo lavoro si integra direttamente nella mia attività di ricerca. I dettagli metodologici sono approfonditi nelle sezioni dedicate:
 

@@ -1,6 +1,7 @@
 ---
 title: Sistema di Raccomandazione Avanzato
 date: '2025-06-20'
+category: software
 summary: >-
   Sistema di raccomandazione learning-to-rank per la previsione della next best action, che combina
   ottimizzazione bayesiana ed ensemble ranking per migliorare NDCG@5 del 36%.

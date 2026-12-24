@@ -1,6 +1,7 @@
 ---
 title: Multi-Agent Orchestration
 date: '2026-03-18'
+category: competition
 summary: >-
   Event-driven multi-agent coordination system for auction-based procurement, inventory allocation,
   and real-time fulfillment under demand uncertainty.

@@ -1470,3 +1470,190 @@ a.award-title:hover {
   line-height: 1.5;
   color: var(--muted);
 }
+
+/* Print: the reading, in ink on paper. The backdrop, the nav and the live
+   figures have nothing to say on a page; a cited link keeps its address. */
+@media print {
+  :root,
+  html[data-theme] {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .static-backdrop,
+  .masthead,
+  .site-footer,
+  .skip-link,
+  .journey-rail,
+  .cite-copy,
+  .back-link,
+  [data-widget],
+  [data-widget] + .figure-caption,
+  canvas {
+    display: none !important;
+  }
+  .page,
+  .page * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  img,
+  figure,
+  pre {
+    break-inside: avoid;
+  }
+}
+
+/* ---- Footer, on every reading page ------------------------------------ */
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.6rem 3rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2.4rem clamp(1.1rem, 5vw, 4.5rem) 3rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.45rem;
+}
+
+.site-footer a {
+  color: var(--dim);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.site-footer-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-legal {
+  grid-column: 1 / -1;
+  font-size: 0.76rem;
+}
+
+/* ---- About -------------------------------------------------------------- */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: clamp(1.4rem, 4vw, 2.6rem);
+  align-items: start;
+}
+
+.about-intro .cv-heading {
+  margin-top: 0;
+}
+
+.about-portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  margin-top: 0.3rem;
+}
+
+.about-bio-note {
+  margin: -1rem 0 0.8rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.about-bio {
+  margin: 0 0 1.2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.about-bio p {
+  margin: 0;
+}
+
+.about-links {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-links a,
+.about-contact a {
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-links a:hover,
+.about-contact a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.about-links p {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.about-contact {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 560px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+  .about-portrait {
+    max-width: 9rem;
+  }
+}
+
+/* ---- Index sections (projects by kind, publications by status) --------- */
+
+.index-section + .index-section {
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+.bib-all {
+  margin: 0 0 1.4rem;
+}

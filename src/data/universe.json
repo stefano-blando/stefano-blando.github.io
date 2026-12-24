@@ -159,7 +159,7 @@
       "id": "project/network-crash-prediction",
       "cluster": "world",
       "kind": "project",
-      "title": "Network Topology Analysis for Systemic Risk Prediction",
+      "title": "Network Topology and Machine Learning for Systemic Risk",
       "summary": "Financial machine learning project combining dynamic correlation networks, graph neural networks, and trading backtests to detect systemic risk in U.S. equity markets.",
       "tags": [
         "Research",
@@ -255,7 +255,7 @@
       "cluster": "trust",
       "kind": "project",
       "title": "Robust Portfolio Optimization under Systematic Market Disruptions (PFSE)",
-      "summary": "Novel PFSE estimator achieves 25% breakdown point with 32× computational speedup over MCD. Out-of-sample Sharpe 1.87 on S&P 500 (2015–2025), 29% lower drawdown during COVID-19. Submitted to Computational Economics.",
+      "summary": "PFSE runs the robust step of MCD in factor space: a 25% breakdown point in about a tenth of MCD's computation time. Out-of-sample Sharpe 1.87 against 1.63 for the sample covariance on the S&P 500 (2015–2025). Submitted to Computational Economics.",
       "tags": [
         "Research",
         "Quantitative Finance",
@@ -368,7 +368,7 @@
       "id": "publication/network-crash-prediction",
       "cluster": "world",
       "kind": "publication",
-      "title": "Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets",
+      "title": "Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies",
       "summary": "Leveraging Graph Neural Networks (GNNs) and complex network theory to detect early warning signals of systemic risk in financial markets.",
       "tags": [
         "Systemic Risk",

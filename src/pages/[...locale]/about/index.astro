@@ -1,0 +1,84 @@
+---
+import Base from '../../../layouts/Base.astro';
+import resumeEn from '../../../data/resume.json';
+import resumeIt from '../../../data/resume.it.json';
+import { useTranslations, localise } from '../../../i18n/ui.js';
+import { localePaths, alternatesFor } from '../../../i18n/routes.js';
+import { CONTACT, PROFILES } from '../../../data/contact.js';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/**
+ * The page people look up before inviting or introducing someone: who, in
+ * one paragraph they can copy, a portrait they can use, the CV, and where the
+ * full record lives. The bio comes from the author file (`bio:`), the same
+ * text the CV and the Sant'Anna profile carry.
+ */
+const { bio, orcid } = lang === 'it' ? resumeIt : resumeEn;
+---
+
+<Base
+  title={t('about.title')}
+  description={t('about.description')}
+  scene={false}
+  lang={lang}
+  alternates={alternatesFor('/about/')}
+>
+  <main class="page">
+    <header class="page-head">
+      <p class="page-kicker">{t('home.role')}</p>
+      <h1>{t('about.heading')}</h1>
+      <p class="page-lede">{t('home.lede')}</p>
+    </header>
+
+    <div class="about-intro">
+      <img
+        class="about-portrait"
+        src="/media/portrait.png"
+        width="755"
+        height="744"
+        alt="Stefano Blando"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <h2 class="cv-heading">{t('about.bio')}</h2>
+        <p class="about-bio-note">{t('about.bioNote')}</p>
+        <blockquote class="about-bio">
+          <p>{bio}</p>
+        </blockquote>
+        <ul class="action-links">
+          <li><a href="/uploads/resume.pdf">{t('experience.cv')} →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="cv-heading">{t('about.record')}</h2>
+    <ul class="about-links">
+      <li>
+        <a href={localise('/experience/', lang)}>{t('about.experience')} →</a>
+        <p>{t('about.experienceNote')}</p>
+      </li>
+      <li>
+        <a href={localise('/network/', lang)}>{t('about.network')} →</a>
+        <p>{t('about.networkNote')}</p>
+      </li>
+    </ul>
+
+    <h2 class="cv-heading" id="contact">{t('about.contact')}</h2>
+    <p class="about-contact">
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+    </p>
+    <ul class="social-row" aria-label={t('home.profiles')}>
+      {PROFILES.map((profile) => (
+        <li><a href={profile.url}>{profile.name}</a></li>
+      ))}
+    </ul>
+    <p class="orcid-id">ORCID {orcid}</p>
+  </main>
+</Base>

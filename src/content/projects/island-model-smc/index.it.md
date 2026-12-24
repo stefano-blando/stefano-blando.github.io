@@ -1,6 +1,7 @@
 ---
 title: Island Model + MultiVeStA - Statistical Model Checking della Crescita Economica
 date: '2026-03-06'
+category: research
 summary: >-
   Paper accettato a MARS @ ETAPS 2026. Riproduce ed estende l'Island Model di Fagiolo e Dosi (2003)
   usando MultiVeStA per statistical model checking, con garanzie formali di convergenza sull'analisi

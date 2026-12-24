@@ -1,6 +1,7 @@
 ---
 title: Multi-Agent Orchestration
 date: '2026-03-18'
+category: competition
 summary: >-
   Sistema di coordinamento multi-agente event-driven per procurement basato su aste, allocazione di
   inventario e fulfillment in tempo reale sotto incertezza della domanda.

@@ -1,6 +1,7 @@
 ---
 title: NeurIPS 2026 Agenthon - Verifiable AI for Quantitative Finance
 date: '2026-08-15'
+category: competition
 summary: >-
   Quattro sistemi ad agenti per il NeurIPS 2026 Agenthon (QFBench 2.0): un agente di coding che verifica il
   proprio codice, un previsore probabilistico che trasforma testo macro in view con l'entropy pooling, una

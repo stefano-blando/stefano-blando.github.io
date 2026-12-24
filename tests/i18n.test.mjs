@@ -25,7 +25,7 @@ test('no string is left untranslated by being left empty', () => {
 test('the Italian is actually different from the English', () => {
   // Catches keys copied across and never translated. The exceptions are the
   // words that are the same in both, and the two that name the languages.
-  const SAME_IN_BOTH = new Set(['publications.abstract', 'nav.menu', 'lang.switch', 'lang.name']);
+  const SAME_IN_BOTH = new Set(['publications.abstract', 'nav.menu', 'lang.switch', 'lang.name', 'home.cv']);
   const identical = Object.keys(UI.en).filter(
     (key) => !SAME_IN_BOTH.has(key) && UI.en[key] === UI.it[key],
   );

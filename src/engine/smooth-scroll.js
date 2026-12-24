@@ -34,5 +34,11 @@ export function installSmoothScroll() {
   };
   requestAnimationFrame(frame);
 
+  // A page restored from the back-forward cache opens at the top (Base.astro);
+  // Lenis keeps its own target, so it is moved there too or it would glide back.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && !location.hash) lenis.scrollTo(0, { immediate: true });
+  });
+
   return lenis;
 }

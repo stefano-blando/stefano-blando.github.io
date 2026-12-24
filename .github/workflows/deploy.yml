@@ -44,6 +44,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Every internal link and asset in dist/ resolves, fragments included.
+      # External links are not fetched: their failures are not the site's.
+      - name: Check internal links
+        run: npm run check:links
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,34 @@
+---
+import { useTranslations, localise } from '../i18n/ui.js';
+import { CONTACT, PROFILES } from '../data/contact.js';
+
+/**
+ * The end of every reading page: how to write, where else the same person
+ * is listed, the CV. The homepage carries the same in its last station and
+ * has no footer, so the journey ends on its own farewell.
+ */
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <p class="site-footer-label">{t('footer.contact')}</p>
+      <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      <p><a href={CONTACT.cv}>{t('home.cv')}</a> · <a href={localise('/about/', lang)}>{t('nav.about')}</a></p>
+    </div>
+    <div>
+      <p class="site-footer-label">{t('footer.profiles')}</p>
+      <ul class="site-footer-links">
+        {PROFILES.map((profile) => <li><a href={profile.url}>{profile.name}</a></li>)}
+        <li><a href={localise('/rss.xml', lang)}>RSS</a></li>
+      </ul>
+    </div>
+    <p class="site-footer-legal">
+      © {year} Stefano Blando · {t('footer.rights')}
+      <a href="https://github.com/stefano-blando/stefano-blando.github.io">{t('footer.source')}</a>
+    </p>
+  </div>
+</footer>

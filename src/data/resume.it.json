@@ -2,6 +2,7 @@
   "source": "src/data/authors/me-it.yaml",
   "lang": "it",
   "role": "Dottorando in Intelligenza Artificiale",
+  "bio": "Stefano Blando è dottorando in Intelligenza Artificiale alla Scuola Superiore Sant'Anna e all'Università di Pisa, dove lavora all'incontro tra IA e sistemi complessi. Studia economie, mercati finanziari, clima e società come sistemi interagenti: chi agisce, le reti e i luoghi in cui agisce, ciò che fluisce tra loro e le regole che ne governano l'interazione. Li modella dal basso a partire dai dati, con machine learning, apprendimento per rinforzo, scienza delle reti e statistica, e verifica quali conclusioni reggono quando il sistema reagisce.",
   "orcid": "0009-0007-0523-6855",
   "since": "2015",
   "education": [
@@ -36,7 +37,7 @@
         },
         {
           "label": "Tesi",
-          "value": "\"Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets\""
+          "value": "\"Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies\""
         }
       ],
       "notes": [
@@ -176,6 +177,20 @@
     }
   ],
   "awards": [
+    {
+      "title": "1° posto, track di quantificazione dell'incertezza di ClimX",
+      "awarder": "Challenge di emulazione climatica ClimX (Kaggle)",
+      "year": "2026",
+      "summary": "Primo su 27 nella track di quantificazione dell'incertezza e 27° su 475 nella track principale, con un emulatore del modello climatico NorESM2-MM.",
+      "url": "/it/blog/climx-results-2026/"
+    },
+    {
+      "title": "Medaglia di bronzo Kaggle, Enveda CASMI 2026",
+      "awarder": "Enveda (Kaggle)",
+      "year": "2026",
+      "summary": "375° su 7.276 team (top 5,2%) nella competizione sull'identificazione di molecole dai loro spettri di massa.",
+      "url": "/it/blog/enveda-casmi26-bronze/"
+    },
     {
       "title": "Premio VADISTAT per il miglior contributo scientifico",
       "awarder": "Associazione VADISTAT - Per Simona Balbi (JADT 2026)",

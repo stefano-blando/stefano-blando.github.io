@@ -164,6 +164,8 @@ export function buildResume(author) {
 
   return {
     role: author.role ?? '',
+    // The third-person bio the About page offers to organisers, one paragraph.
+    bio: unwrap(author.bio).join(' '),
     orcid: author.orcid ?? '',
     since: starts.length ? starts.sort()[0] : '',
     education,

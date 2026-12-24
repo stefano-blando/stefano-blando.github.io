@@ -1,6 +1,7 @@
 ---
 title: Advanced Recommender System
 date: '2025-06-20'
+category: software
 summary: >-
   Learning-to-rank recommender system for next-best-action prediction, combining Bayesian
   optimization and ensemble ranking to improve NDCG@5 by 36%.

@@ -1,6 +1,7 @@
 ---
 title: RiskSentinel - Simulatore Agentico di Rischio Sistemico
 date: '2026-03-15'
+category: competition
 summary: >-
   Simulatore multi-agente di rischio sistemico per l'analisi del contagio finanziario su 210 titoli
   S&P 500, sviluppato per Microsoft AI Dev Days Hackathon 2026 e distribuito come app interattiva

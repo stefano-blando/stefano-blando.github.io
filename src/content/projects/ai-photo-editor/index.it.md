@@ -1,6 +1,7 @@
 ---
 title: Editor Fotografico AI con SAM e SDXL
 date: '2024-03-10'
+category: software
 summary: >-
   Pipeline di computer vision e generative AI che combina SAM e SDXL per segmentazione interattiva
   degli oggetti ed editing fotografico fotorealistico.

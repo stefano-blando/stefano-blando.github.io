@@ -1,6 +1,7 @@
 ---
 title: ClimX - Emulating Climate Extremes
 date: '2026-12-15'
+category: competition
 summary: >-
   A statistical emulator of the NorESM2-MM climate model that generates daily temperature and
   precipitation for an unseen emissions scenario from its forcings alone. First of 27 on the ClimX

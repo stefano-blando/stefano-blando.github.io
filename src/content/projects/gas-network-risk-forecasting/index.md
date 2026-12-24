@@ -1,6 +1,7 @@
 ---
 title: Gas Network Risk Forecasting
 date: '2024-11-01'
+category: competition
 summary: >-
   Second-place hackathon project for gas leak risk prediction using geospatial-temporal features,
   synthetic data augmentation, and SHAP-based interpretability.

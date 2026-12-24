@@ -1,6 +1,7 @@
 ---
 title: PokéNexus
 date: '2026-02-04'
+category: software
 summary: >-
   Side project personale che unisce la mia passione di lunga data per i Pokemon con visualizzazione
   di grafi, sistemi interattivi e prototipazione Python.

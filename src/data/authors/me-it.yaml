@@ -67,7 +67,7 @@
       end: 2026-02-02
       summary: |
         Voto finale: 110/110 con lode.
-        Tesi: "Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets".
+        Tesi: "Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies".
         Programma avanzato in statistica, machine learning e intelligenza artificiale con SAS Academic Specialization in Advanced Data Analytics and Machine Learning Engineering.
         Selezionato tra i 3 migliori diplomati del Master da SAS Global Academic Management per l'iniziativa talenti SAS/DDI Data Lovers.
 
@@ -256,6 +256,18 @@
       label: Base (A2)
 
   awards:
+    - title: 1° posto, track di quantificazione dell'incertezza di ClimX
+      awarder: Challenge di emulazione climatica ClimX (Kaggle)
+      date: "2026-12-15"
+      summary: "Primo su 27 nella track di quantificazione dell'incertezza e 27° su 475 nella track principale, con un emulatore del modello climatico NorESM2-MM."
+      icon: hero/star
+      url: /it/blog/climx-results-2026/
+    - title: Medaglia di bronzo Kaggle, Enveda CASMI 2026
+      awarder: Enveda (Kaggle)
+      date: "2026-12-15"
+      summary: "375° su 7.276 team (top 5,2%) nella competizione sull'identificazione di molecole dai loro spettri di massa."
+      icon: hero/star
+      url: /it/blog/enveda-casmi26-bronze/
     - title: Premio VADISTAT per il miglior contributo scientifico
       awarder: Associazione VADISTAT - Per Simona Balbi (JADT 2026)
       date: "2026-07-10"

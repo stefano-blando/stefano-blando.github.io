@@ -80,6 +80,10 @@ const projects = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
+    // Which list the project is shown in: research, a competition or hackathon,
+    // or other software. Stated, not inferred from tags, so a new tag cannot
+    // move a project between lists.
+    category: z.enum(['research', 'competition', 'software']),
     tags: z.array(z.string()),
     links: z.array(link).default([]),
     image: image.optional(),

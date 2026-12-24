@@ -1,10 +1,11 @@
 ---
 title: Robust Portfolio Optimization under Systematic Market Disruptions (PFSE)
 date: '2026-03-06'
+category: research
 summary: >-
-  Novel PFSE estimator achieves 25% breakdown point with 32× computational speedup over MCD.
-  Out-of-sample Sharpe 1.87 on S&P 500 (2015–2025), 29% lower drawdown during COVID-19. Submitted to
-  Computational Economics.
+  PFSE runs the robust step of MCD in factor space: a 25% breakdown point in about a tenth of MCD's
+  computation time. Out-of-sample Sharpe 1.87 against 1.63 for the sample covariance on the S&P 500
+  (2015–2025). Submitted to Computational Economics.
 tags:
   - Research
   - Quantitative Finance
@@ -27,18 +28,18 @@ links:
 
 This project introduces the **Parallel Factor Space Estimator (PFSE)**, a hybrid framework for robust covariance estimation that resolves a fundamental trade-off in institutional portfolio management: traditional robust estimators (MCD, Tyler) offer strong statistical guarantees but are computationally infeasible for daily rebalancing of 100+ assets, while efficient methods (Ledoit-Wolf, sample covariance) have zero breakdown point against systematic contamination.
 
-PFSE exploits a structural insight: during systematic market disruptions — flash crashes, monetary policy shocks, crisis contagion — extreme movements propagate through **common factors**, not idiosyncratic components. By concentrating robust estimation in reduced k-dimensional factor space (k=5 versus p=100–1000), PFSE inherits 25% breakdown point from MCD while achieving **32× computational speedup**.
+PFSE exploits a structural insight: during systematic market disruptions — flash crashes, monetary policy shocks, crisis contagion — extreme movements propagate through **common factors**, not idiosyncratic components. By concentrating robust estimation in reduced k-dimensional factor space (k=5 versus p=100–500), PFSE inherits the 25% breakdown point of MCD in **about a tenth of its computation time**.
 
 *Work with Alessio Farcomeni (University of Roma Tor Vergata). Submitted to Computational Economics (Springer), March 2026.*
 
 ## Key Results
 
-Validated through three complementary stages:
+From the submitted paper:
 
-- **Monte Carlo (p=100, ε=10% contamination):** PFSE Sharpe 1.42 vs 0.96 for sample covariance — maintains 97% of clean-data performance while sample covariance degrades 31%
-- **S&P 500 backtest (2015–2025):** Out-of-sample Sharpe 1.87 vs 1.63 (+14.7%), max drawdown −24.3% vs −34.1% (−29%) during COVID-19, turnover −42%
-- **Five stress scenarios:** PFSE rank-1 across all scenarios, average Sharpe 1.67 vs 1.39 (+20%), lowest performance variability (CoV 0.041 vs 0.064)
-- **Economic value:** $72M normal-period + $93M stress-period benefits per $1B portfolio, benefit-cost ratio 31:1
+- **Computation (100 assets, 2,500 days):** 2.9 s against 28.5 s for MCD, about a tenth of the time; condition number 324 against 5,248.
+- **Simulation (minimum variance, row-wise contamination):** the sample covariance loses 31% of its Sharpe ratio between 0% and 10% contamination (0.192 to 0.132); PFSE stays between 0.167 and 0.179 and overtakes it from about 5%.
+- **S&P 500 backtest (2015–2025, minimum variance):** Sharpe 1.87 against 1.63 for the sample covariance and 1.61 for equal weight; 2.54 against 2.22 during the COVID-19 crash; turnover 42% lower (18.3% against 31.6% a year).
+- **Five stress scenarios:** the highest Sharpe ratio in four of five; 0.22 under the regime-based scenario, where equal weight and the sample-covariance maximum-Sharpe portfolio turn negative.
 
 ## Interactive explorer
 

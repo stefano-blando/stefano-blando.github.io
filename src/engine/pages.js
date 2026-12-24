@@ -20,8 +20,8 @@ const PAGES = [
   { kind: 'destination', key: 'research', href: '/research/' },
   { kind: 'destination', key: 'projects', href: '/projects/' },
   { kind: 'destination', key: 'publications', href: '/publications/' },
-  { kind: 'destination', key: 'experience', href: '/experience/' },
-  { kind: 'destination', key: 'network', href: '/network/' },
+  { kind: 'destination', key: 'talks', href: '/talks/' },
+  { kind: 'destination', key: 'about', href: '/about/' },
   { kind: 'destination', key: 'news', href: '/blog/' },
   { kind: 'contact' },
 ];

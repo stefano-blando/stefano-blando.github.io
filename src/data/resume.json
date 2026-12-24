@@ -2,6 +2,7 @@
   "source": "src/data/authors/me.yaml",
   "lang": "en",
   "role": "PhD Candidate in Artificial Intelligence",
+  "bio": "Stefano Blando is a PhD candidate in Artificial Intelligence at Scuola Superiore Sant'Anna and the University of Pisa, working where AI meets complex systems. He studies economies, financial markets, the climate and society as interacting systems: who acts, the networks and places where they act, what flows between them, and the rules that govern how they interact. He models them bottom-up from data, with machine learning, reinforcement learning, network science and statistics, and tests which conclusions hold once the system responds.",
   "orcid": "0009-0007-0523-6855",
   "since": "2015",
   "education": [
@@ -36,7 +37,7 @@
         },
         {
           "label": "Thesis",
-          "value": "\"Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets\""
+          "value": "\"Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies\""
         }
       ],
       "notes": [
@@ -176,6 +177,20 @@
     }
   ],
   "awards": [
+    {
+      "title": "1st Place, ClimX Uncertainty Quantification Track",
+      "awarder": "ClimX climate-emulation challenge (Kaggle)",
+      "year": "2026",
+      "summary": "First of 27 on the uncertainty-quantification track and 27th of 475 on the main track, with an emulator of the NorESM2-MM climate model.",
+      "url": "/blog/climx-results-2026/"
+    },
+    {
+      "title": "Kaggle Bronze Medal, Enveda CASMI 2026",
+      "awarder": "Enveda (Kaggle)",
+      "year": "2026",
+      "summary": "375th of 7,276 teams (top 5.2%) in the competition on identifying molecules from their mass spectra.",
+      "url": "/blog/enveda-casmi26-bronze/"
+    },
     {
       "title": "VADISTAT Award for Best Scientific Contribution",
       "awarder": "Associazione VADISTAT - Per Simona Balbi (JADT 2026)",

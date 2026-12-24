@@ -1,10 +1,11 @@
 ---
 title: Ottimizzazione Robusta di Portafoglio sotto Disruption Sistemiche di Mercato (PFSE)
 date: '2026-03-06'
+category: research
 summary: >-
-  Il nuovo stimatore PFSE raggiunge breakdown point del 25% con speedup computazionale di 32x
-  rispetto a MCD. Sharpe out-of-sample 1.87 su S&P 500 (2015-2025), drawdown ridotto del 29% durante
-  il COVID-19. Sottomesso a Computational Economics.
+  PFSE esegue il passo robusto di MCD nello spazio dei fattori: breakdown point del 25% in circa un
+  decimo del tempo di calcolo di MCD. Sharpe out-of-sample 1,87 contro 1,63 della covarianza campionaria
+  sull'S&P 500 (2015-2025). Sottomesso a Computational Economics.
 tags:
   - Research
   - Quantitative Finance
@@ -27,18 +28,18 @@ links:
 
 Questo progetto introduce il **Parallel Factor Space Estimator (PFSE)**, un framework ibrido per la stima robusta della covarianza che risolve un trade-off fondamentale nel portfolio management istituzionale: gli stimatori robusti tradizionali (MCD, Tyler) offrono forti garanzie statistiche ma sono computazionalmente impraticabili per il ribilanciamento giornaliero di oltre 100 asset, mentre i metodi efficienti (Ledoit-Wolf, sample covariance) hanno breakdown point nullo contro contaminazioni sistematiche.
 
-PFSE sfrutta un'intuizione strutturale: durante disruption sistemiche di mercato, come flash crash, shock di politica monetaria o contagio di crisi, i movimenti estremi si propagano attraverso **fattori comuni**, non componenti idiosincratiche. Concentrando la stima robusta in uno spazio fattoriale ridotto di dimensione k (k=5 contro p=100-1000), PFSE eredita il breakdown point del 25% da MCD ottenendo al tempo stesso **32x speedup computazionale**.
+PFSE sfrutta un'intuizione strutturale: durante disruption sistemiche di mercato, come flash crash, shock di politica monetaria o contagio di crisi, i movimenti estremi si propagano attraverso **fattori comuni**, non componenti idiosincratiche. Concentrando la stima robusta in uno spazio fattoriale ridotto di dimensione k (k=5 contro p=100-500), PFSE eredita il breakdown point del 25% di MCD in **circa un decimo del suo tempo di calcolo**.
 
 *Lavoro con Alessio Farcomeni (University of Roma Tor Vergata). Sottomesso a Computational Economics (Springer), marzo 2026.*
 
 ## Risultati principali
 
-Validato attraverso tre stadi complementari:
+Dall'articolo sottomesso:
 
-- **Monte Carlo (p=100, ε=10% contamination):** PFSE Sharpe 1.42 vs 0.96 per sample covariance, mantiene il 97% della performance clean-data mentre la sample covariance degrada del 31%
-- **Backtest S&P 500 (2015-2025):** Sharpe out-of-sample 1.87 vs 1.63 (+14.7%), max drawdown -24.3% vs -34.1% (-29%) durante il COVID-19, turnover -42%
-- **Cinque scenari di stress:** PFSE rank-1 in tutti gli scenari, Sharpe medio 1.67 vs 1.39 (+20%), minima variabilita della performance (CoV 0.041 vs 0.064)
-- **Valore economico:** $72M di benefici in periodi normali + $93M in periodi di stress per ogni portafoglio da $1B, rapporto benefici-costi 31:1
+- **Calcolo (100 titoli, 2.500 giorni):** 2,9 s contro 28,5 s di MCD, circa un decimo del tempo; numero di condizionamento 324 contro 5.248.
+- **Simulazione (minima varianza, contaminazione per righe):** la covarianza campionaria perde il 31% dello Sharpe tra lo 0% e il 10% di contaminazione (da 0,192 a 0,132); PFSE resta tra 0,167 e 0,179 e la supera da circa il 5%.
+- **Backtest S&P 500 (2015-2025, minima varianza):** Sharpe 1,87 contro 1,63 della covarianza campionaria e 1,61 dei pesi uguali; 2,54 contro 2,22 durante il crollo del COVID-19; turnover più basso del 42% (18,3% contro 31,6% l'anno).
+- **Cinque scenari di stress:** lo Sharpe più alto in quattro su cinque; 0,22 nello scenario a cambio di regime, dove i pesi uguali e il portafoglio a massimo Sharpe con covarianza campionaria vanno in negativo.
 
 ## Esplora lo stimatore
 

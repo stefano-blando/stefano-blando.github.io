@@ -1,6 +1,7 @@
 ---
 title: NLP & Semantic Network Analysis
 date: '2026-01-10'
+category: research
 summary: >-
   Technical implementation of the JADT paper pipeline, integrating multilingual preprocessing, topic
   modeling, correspondence analysis, semantic spaces, sentiment modules, and network-based

@@ -1,5 +1,6 @@
 ---
 import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
 import { useTranslations, DEFAULT_LANG, localise } from '../i18n/ui.js';
 import '../styles/fonts.css';
 import '../styles/palette.css';
@@ -13,10 +14,9 @@ import '../styles/widgets.css';
  * the CSS backdrop instead and ship no 3D JavaScript at all, which is a
  * success criterion of the parent spec rather than an optimisation.
  *
- * `lang` is a prop rather than a constant because the site is bilingual and
- * the Italian routes are the next thing to be built; `alternates` is what
- * those routes will fill in, and until they exist it stays empty rather than
- * advertising pages that would 404.
+ * `lang` is the page's language. `alternates` lists the copies of this page
+ * that exist (hreflang, and the masthead's language switch); a page with no
+ * translation passes none rather than advertising a page that would 404.
  *
  * `image` is the card a shared link shows. It defaults to the site card.
  */
@@ -36,6 +36,9 @@ const {
 
 const t = useTranslations(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The 404 is served at every missing path: it has no address of its own to
+// declare, and nothing on it should be indexed.
+const isNotFound = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const imagePath = typeof image === 'string' ? image : image?.src ?? '/media/social-card.png';
 const socialImage = new URL(imagePath, Astro.site);
 const socialImageWidth = typeof image === 'object' && image?.width ? String(image.width) : '1200';
@@ -54,6 +57,8 @@ const SECTION_KEYS = {
   blog: 'nav.news',
   experience: 'nav.experience',
   network: 'nav.network',
+  talks: 'nav.talks',
+  about: 'nav.about',
 };
 const segments = Astro.url.pathname.split('/').filter(Boolean);
 const sectionKey = SECTION_KEYS[segments[0] === lang ? segments[1] : segments[0]];
@@ -76,11 +81,20 @@ const section = sectionKey ? t(sectionKey) : null;
         d.dataset.theme = t;
         document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#ECE4D4' : '#18181B';
       })();
+      // Every page opens at its top: no scroll restored on reload or on Back.
+      // A link to an anchor (Contact → /#contact) still lands on it, since the
+      // browser scrolls to a fragment on a fresh load whatever this says.
+      // Pages served from the back-forward cache keep their scroll, so those
+      // are sent up by hand (smooth-scroll.js does the same for Lenis).
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      addEventListener('pageshow', function (e) {
+        if (e.persisted && !location.hash) scrollTo(0, 0);
+      });
     </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {isNotFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     {/* Search Engine Verifications */}
     <meta name="google-site-verification" content="xJEVgSpLZbZSsI4L1nTO9juTfxE-J_53EVLt2opx10s" />
@@ -177,6 +191,7 @@ const section = sectionKey ? t(sectionKey) : null;
     >
       <slot />
     </div>
+    {!scene && <Footer lang={lang} />}
     {/* Interactive figures placed in markdown load on approach (widgets/mount.js). */}
     <script>
       import '../widgets/mount.js';

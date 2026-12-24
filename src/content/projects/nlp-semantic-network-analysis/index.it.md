@@ -1,6 +1,7 @@
 ---
 title: NLP e Analisi di Reti Semantiche
 date: '2026-01-10'
+category: research
 summary: >-
   Implementazione tecnica della pipeline del paper JADT, con preprocessing multilingue, topic
   modeling, correspondence analysis, spazi semantici, moduli di sentiment e validazione basata su

@@ -64,34 +64,18 @@ const STATION_META = {
       ],
     },
   },
-  experience: {
-    kicker: '04 / 06 · ACADEMIC PATH',
+  talks: {
+    kicker: '04 / 06 · TALKS & TEACHING',
     facets: {
-      en: [
-        'Scuola Superiore Sant’Anna',
-        'University of Pisa',
-        'University of Rome Tor Vergata',
-      ],
-      it: [
-        'Scuola Superiore Sant’Anna',
-        'Università di Pisa',
-        'Università di Roma Tor Vergata',
-      ],
+      en: ['Conference Talks', 'Invited Lectures', 'Teaching'],
+      it: ['Interventi a convegni', 'Lezioni su invito', 'Didattica'],
     },
   },
-  network: {
-    kicker: '05 / 06 · COLLABORATION GRAPH',
+  about: {
+    kicker: '05 / 06 · PROFILE',
     facets: {
-      en: [
-        'Co-Authors',
-        'Faculty & Fellows',
-        'Partner Institutions',
-      ],
-      it: [
-        'Co-Autori',
-        'Docenti & Ricercatori',
-        'Istituzioni Partner',
-      ],
+      en: ['Scuola Superiore Sant’Anna', 'University of Pisa', 'University of Rome Tor Vergata'],
+      it: ['Scuola Superiore Sant’Anna', 'Università di Pisa', 'Università di Roma Tor Vergata'],
     },
   },
   news: {
@@ -195,7 +179,7 @@ const person = {
           data-page={ordinal}
           {/* The nav item this section belongs to, matched by href so the two
               lists cannot drift apart. The hero belongs to none. */}
-          data-nav={page.href ?? (page.kind === 'contact' ? '#contact' : undefined)}
+          data-nav={page.href ? localise(page.href, lang) : undefined}
           id={page.kind === 'contact' ? 'contact' : page.key}
         >
           <div class="station-inner">
@@ -256,6 +240,9 @@ const person = {
                   </li>
                   <li>
                     <a href="https://www.linkedin.com/in/stefano-blando/">LinkedIn</a>
+                  </li>
+                  <li>
+                    <a href="/uploads/resume.pdf">{t('home.cv')}</a>
                   </li>
                 </ul>
                 {/* The identifier itself, not only a link to it: it is what a

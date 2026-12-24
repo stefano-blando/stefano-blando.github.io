@@ -1,6 +1,7 @@
 ---
 title: Agente AI per il Real Estate
 date: '2025-03-05'
+category: software
 summary: >-
   Agente AI autonomo per analisi del mercato immobiliare, stima dei prezzi e interazione in
   linguaggio naturale costruito su modelli predittivi e orchestrazione LLM.

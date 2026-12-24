@@ -56,10 +56,17 @@ const pdfUrl = data.pdf ? new URL(data.pdf, Astro.site).href : null;
  * ordinary web page that happens to mention a title, and the site contributes
  * nothing to the citation record.
  */
+// Scholar reads the venue from the tag that matches the kind of work: a
+// proceedings volume under `citation_journal_title` is filed as a journal.
+// Unpublished work names no venue at all, or a paper "in review" at a journal
+// would be indexed as published in it.
+const UNPUBLISHED = new Set(['Preprint', 'Working paper']);
+const VENUE_TAG = { 'Conference paper': 'citation_conference_title', Thesis: 'citation_dissertation_institution' };
+const published = !UNPUBLISHED.has(data.type);
 const citation = [
   ['citation_title', data.title],
   ['citation_publication_date', iso.replace(/-/g, '/')],
-  ['citation_journal_title', data.venue],
+  published ? [VENUE_TAG[data.type] ?? 'citation_journal_title', data.venue] : null,
   ['citation_language', lang],
   doiUrl ? ['citation_doi', data.doi] : null,
   pdfUrl ? ['citation_pdf_url', pdfUrl] : null,
@@ -75,8 +82,14 @@ const jsonLd = {
   abstract: data.abstract,
   keywords: data.tags.join(', '),
   inLanguage: lang,
-  author: data.authors.map((name) => ({ '@type': 'Person', name })),
-  publication: data.venue,
+  // The site's owner is the same Person the homepage describes (by ORCID), so
+  // the paper is attached to that profile rather than to a name that happens to match.
+  author: data.authors.map((name) =>
+    name === 'Stefano Blando'
+      ? { '@type': 'Person', name, url: Astro.site.href, sameAs: 'https://orcid.org/0009-0007-0523-6855' }
+      : { '@type': 'Person', name },
+  ),
+  ...(published ? { isPartOf: { '@type': 'CreativeWork', name: data.venue } } : {}),
   url: new URL(Astro.url.pathname, Astro.site).href,
   ...(doiUrl
     ? { sameAs: doiUrl, identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: data.doi } }

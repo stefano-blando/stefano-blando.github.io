@@ -1,6 +1,7 @@
 ---
 title: Fine-Tuning Leggero con PEFT e LoRA
 date: '2024-11-20'
+category: software
 summary: >-
   Pipeline di fine-tuning parameter-efficient che usa LoRA per adattare DistilBERT alla sentiment
   analysis allenando meno dell'1% dei parametri del modello.

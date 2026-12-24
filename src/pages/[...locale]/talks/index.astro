@@ -1,0 +1,99 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TALKS, TEACHING } from '../../../data/talks.js';
+import { useTranslations, localise } from '../../../i18n/ui.js';
+import { localePaths, alternatesFor } from '../../../i18n/routes.js';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const LOCALES = { en: 'en-GB', it: 'it-IT' };
+const month = (iso) =>
+  new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`).toLocaleDateString(LOCALES[lang], {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+
+const talks = [...TALKS].sort((a, b) => b.date.localeCompare(a.date));
+const YEAR_DASH = ' — ';
+---
+
+<Base
+  title={t('talks.title')}
+  description={t('talks.description')}
+  scene={false}
+  lang={lang}
+  alternates={alternatesFor('/talks/')}
+>
+  <main class="page">
+    <header class="page-head">
+      <p class="page-kicker">{talks.length} {t('talks.talks').toLocaleLowerCase(lang)} · {TEACHING.length} {t('talks.teaching').toLocaleLowerCase(lang)}</p>
+      <h1>{t('talks.heading')}</h1>
+      <p class="page-lede">{t('talks.lede')}</p>
+    </header>
+
+    <h2 class="cv-heading">{t('talks.talks')} <span class="cv-count">{talks.length}</span></h2>
+    <ol class="cv-timeline">
+      {
+        talks.map((talk) => (
+          <li class="cv-entry">
+            <p class="cv-when">{month(talk.date)}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{talk.title[lang]}</h3>
+              <p class="cv-org">
+                {talk.venue[lang]}
+                <span class="cv-place">{talk.kind[lang]}</span>
+              </p>
+              {(talk.paper || talk.post) && (
+                <ul class="action-links">
+                  {talk.paper && (
+                    <li>
+                      <a href={localise(talk.paper, lang)}>{t('talks.paper')} →</a>
+                    </li>
+                  )}
+                  {talk.post && (
+                    <li>
+                      <a href={localise(talk.post, lang)}>{t('talks.post')} →</a>
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="cv-heading">{t('talks.teaching')} <span class="cv-count">{TEACHING.length}</span></h2>
+    <ol class="cv-timeline">
+      {
+        TEACHING.map((entry) => (
+          <li class:list={['cv-entry', !entry.to && 'is-current']}>
+            <p class="cv-when">
+              {month(entry.from)}
+              {YEAR_DASH}
+              {entry.to ? month(entry.to) : t('experience.present')}
+            </p>
+            <div class="cv-what">
+              <h3 class="cv-title">{entry.role[lang]}</h3>
+              <p class="cv-org">{entry.org[lang]}</p>
+              <p class="cv-note">{entry.note[lang]}</p>
+              {entry.post && (
+                <ul class="action-links">
+                  <li>
+                    <a href={localise(entry.post, lang)}>{t('talks.post')} →</a>
+                  </li>
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</Base>

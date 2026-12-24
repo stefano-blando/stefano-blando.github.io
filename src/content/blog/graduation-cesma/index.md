@@ -20,7 +20,7 @@ On **Monday, February 2, 2026**, I completed the **II Level Master in Customer E
 
 ### Thesis & Methodology
 
-My thesis, titled **"Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S. Equity Markets"**, applies Graph Neural Networks and complex network theory to identify structural contagion vectors and early warning signals in financial markets.
+My thesis, titled **"Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading Strategies"**, applies Graph Neural Networks and complex network theory to identify structural contagion vectors and early warning signals in financial markets.
 
 This work directly informs my current doctoral research. Further technical details and methodology are available across the portfolio:
 

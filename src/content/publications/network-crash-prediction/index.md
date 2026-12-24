@@ -1,7 +1,7 @@
 ---
 title: >-
-  Network Topology Analysis and Machine Learning Techniques for Systemic Risk Prediction in U.S.
-  Equity Markets
+  Network Topology and Machine Learning for Systemic Risk: From Early Warning to Trading
+  Strategies
 authors:
   - Stefano Blando
 date: '2026-01-15'

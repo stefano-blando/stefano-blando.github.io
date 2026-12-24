@@ -1,6 +1,7 @@
 ---
 title: Island Model + MultiVeStA — Statistical Model Checking of Economic Growth
 date: '2026-03-06'
+category: research
 summary: >-
   Accepted paper at MARS @ ETAPS 2026. Reproduces and extends Fagiolo & Dosi (2003) Island Model
   using MultiVeStA for statistical model checking, with formal convergence guarantees on parameter

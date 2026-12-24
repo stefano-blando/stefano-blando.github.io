@@ -1,6 +1,7 @@
 ---
 title: Chatbot Personalizzato con RAG
 date: '2024-02-15'
+category: software
 summary: >-
   Chatbot retrieval-augmented che combina ricerca semantica, embedding personalizzati e prompting
   con LLM per conversazioni grounded e specifiche di dominio.

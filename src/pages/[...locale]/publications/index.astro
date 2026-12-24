@@ -42,14 +42,29 @@ const authorsHtml = (authors) =>
     )
     .join(', ');
 
-const categorizePublication = (type = '') => {
-  const lower = type.toLowerCase();
-  if (lower.includes('conference')) return 'conference';
-  if (lower.includes('preprint') || lower.includes('working') || lower.includes('article'))
-    return 'preprint';
-  if (lower.includes('thesis')) return 'thesis';
-  return 'other';
+/**
+ * By status, the way a CV lists them: what is published, what is under
+ * review, preprints, theses. The status follows from `type`; a type this does
+ * not know fails the build rather than vanishing from the page.
+ */
+const STATUS = {
+  'Conference paper': 'published',
+  'Journal article': 'published',
+  'Working paper': 'review',
+  Preprint: 'preprints',
+  Thesis: 'theses',
 };
+for (const entry of publications) {
+  if (!STATUS[entry.data.type]) throw new Error(`${entry.id}: unknown publication type "${entry.data.type}"`);
+}
+const SECTIONS = [
+  { key: 'published', label: t('publications.sectionPublished') },
+  { key: 'review', label: t('publications.sectionReview') },
+  { key: 'preprints', label: t('publications.sectionPreprints') },
+  { key: 'theses', label: t('publications.sectionTheses') },
+]
+  .map((section) => ({ ...section, items: publications.filter((e) => STATUS[e.data.type] === section.key) }))
+  .filter((section) => section.items.length > 0);
 ---
 
 <Base
@@ -66,58 +81,23 @@ const categorizePublication = (type = '') => {
       <p class="page-lede">{t('publications.lede')}</p>
     </header>
 
-    <ul class="filter-bar" role="tablist" aria-label="Publication categories">
-      <li>
-        <button
-          type="button"
-          class="filter-chip is-active"
-          data-filter="all"
-          aria-pressed="true"
-        >
-          {t('publications.filterAll')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="conference"
-          aria-pressed="false"
-        >
-          {t('publications.filterConferences')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="preprint"
-          aria-pressed="false"
-        >
-          {t('publications.filterPreprints')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="thesis"
-          aria-pressed="false"
-        >
-          {t('publications.filterTheses')}
-        </button>
-      </li>
+    <ul class="action-links bib-all">
+      <li><a href="/publications.bib" download="stefano-blando.bib">{t('publications.bibAll')} ↓</a></li>
     </ul>
 
+    {SECTIONS.map((section) => (
+    <section class="index-section" aria-labelledby={`section-${section.key}`}>
+    <h2 class="cv-heading" id={`section-${section.key}`}>
+      {section.label} <span class="cv-count">{section.items.length}</span>
+    </h2>
     <ul class="record-list">
       {
-        publications.map((entry) => {
+        section.items.map((entry) => {
           const bundledBib = BIBS[`../../../content/publications/${entry.id}/cite.bib`] ?? null;
           const cite = citationFor(entry.data, bundledBib);
-          const category = categorizePublication(entry.data.type);
 
           return (
-            <li class="record" data-category={category}>
+            <li class="record">
               <span class="record-year">{entry.data.date.getFullYear()}</span>
               <div>
                 <a class="record-title" href={localise(`/publications/${entry.id}/`, lang)}>
@@ -172,28 +152,12 @@ const categorizePublication = (type = '') => {
         })
       }
     </ul>
+    </section>
+    ))}
   </main>
 
   <script is:inline>
     (() => {
-      const chips = document.querySelectorAll('.filter-chip');
-      const records = document.querySelectorAll('.record-list .record');
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          chips.forEach((c) => {
-            c.classList.remove('is-active');
-            c.setAttribute('aria-pressed', 'false');
-          });
-          chip.classList.add('is-active');
-          chip.setAttribute('aria-pressed', 'true');
-          const filter = chip.dataset.filter;
-          records.forEach((record) => {
-            const matches = filter === 'all' || record.dataset.category === filter;
-            record.style.display = matches ? '' : 'none';
-          });
-        });
-      });
-
       document.querySelectorAll('.cite-inline [data-copy]').forEach((btn) => {
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();

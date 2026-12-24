@@ -22,13 +22,16 @@ const projects = (await collectionFor('projects', lang)).sort((a, b) => b.data.d
  * serves both languages — a translation does not need its own photograph.
  */
 
-const categoryOf = (tags = []) => {
-  const lower = tags.map((t) => t.toLowerCase());
-  if (lower.some((t) => t.includes('research') || t.includes('ricerca'))) return 'research';
-  if (lower.some((t) => t.includes('hackathon'))) return 'hackathon';
-  if (lower.some((t) => t.includes('side quest') || t.includes('progetti personali'))) return 'side-quest';
-  return 'research';
-};
+/**
+ * Three lists rather than one grid with filters: research comes first and
+ * reads as the work, competitions and hackathons next, other software last.
+ * The category is stated in each project's frontmatter.
+ */
+const SECTIONS = [
+  { key: 'research', label: t('projects.sectionResearch') },
+  { key: 'competition', label: t('projects.sectionCompetitions') },
+  { key: 'software', label: t('projects.sectionSoftware') },
+].map((section) => ({ ...section, items: projects.filter((p) => p.data.category === section.key) }));
 ---
 
 <Base
@@ -45,87 +48,29 @@ const categoryOf = (tags = []) => {
       <p class="page-lede">{t('projects.lede')}</p>
     </header>
 
-    <ul class="filter-bar" role="tablist" aria-label="Project categories">
-      <li>
-        <button
-          type="button"
-          class="filter-chip is-active"
-          data-filter="all"
-          aria-pressed="true"
-        >
-          {t('projects.filterAll')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="research"
-          aria-pressed="false"
-        >
-          {t('projects.filterResearch')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="hackathon"
-          aria-pressed="false"
-        >
-          {t('projects.filterHackathons')}
-        </button>
-      </li>
-      <li>
-        <button
-          type="button"
-          class="filter-chip"
-          data-filter="side-quest"
-          aria-pressed="false"
-        >
-          {t('projects.filterSideQuests')}
-        </button>
-      </li>
-    </ul>
-
-    <div class="card-grid">
-      {
-        projects.map((project, i) => (
-          <WorkCard
-            href={localise(`/projects/${project.id}/`, lang)}
-            title={project.data.title}
-            summary={project.data.summary}
-            tags={project.data.tags}
-            image={coverFor('projects', project.id).dark}
-            imageLight={coverFor('projects', project.id).light}
-            index={i + 1}
-            category={categoryOf(project.data.tags)}
-            links={project.data.links}
-          />
-        ))
-      }
-    </div>
+    {
+      SECTIONS.filter((section) => section.items.length > 0).map((section) => (
+        <section class="index-section" aria-labelledby={`section-${section.key}`}>
+          <h2 class="cv-heading" id={`section-${section.key}`}>
+            {section.label} <span class="cv-count">{section.items.length}</span>
+          </h2>
+          <div class="card-grid">
+            {section.items.map((project, i) => (
+              <WorkCard
+                href={localise(`/projects/${project.id}/`, lang)}
+                title={project.data.title}
+                summary={project.data.summary}
+                tags={project.data.tags}
+                image={coverFor('projects', project.id).dark}
+                imageLight={coverFor('projects', project.id).light}
+                index={i + 1}
+                links={project.data.links}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </main>
 
-  <script is:inline>
-    (() => {
-      const chips = document.querySelectorAll('.filter-chip');
-      const cards = document.querySelectorAll('.card-grid .card');
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          chips.forEach((c) => {
-            c.classList.remove('is-active');
-            c.setAttribute('aria-pressed', 'false');
-          });
-          chip.classList.add('is-active');
-          chip.setAttribute('aria-pressed', 'true');
-          const filter = chip.dataset.filter;
-          cards.forEach((card) => {
-            const matches = filter === 'all' || card.dataset.category === filter;
-            card.style.display = matches ? '' : 'none';
-          });
-        });
-      });
-    })();
-  </script>
 </Base>

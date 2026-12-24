@@ -1,6 +1,7 @@
 ---
 title: Custom Chatbot with RAG
 date: '2024-02-15'
+category: software
 summary: >-
   Retrieval-augmented chatbot that combines semantic search, custom embeddings, and LLM prompting
   for grounded domain-specific conversations.
