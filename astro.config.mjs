@@ -99,11 +99,11 @@ export default defineConfig({
   /*
    * Where the site will be served from. Every absolute URL the build emits —
    * canonical, Open Graph, sitemap, RSS — is resolved against this, so a wrong
-   * value here is a wrong value in the metadata of all 37 pages.
+   * value here is a wrong value in the metadata of every page.
    *
-   * The default is where the site lives today. Netlify builds Hugo with `-b
-   * $URL`; the same override works here through SITE_URL, so a deploy preview
-   * does not advertise the production URL as its canonical.
+   * The default is GitHub Pages, where the site lives. SITE_URL overrides it,
+   * so a build served anywhere else does not advertise the production URL as
+   * its canonical.
    */
   site: process.env.SITE_URL ?? 'https://stefano-blando.github.io',
   output: 'static',
