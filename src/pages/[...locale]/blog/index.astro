@@ -44,7 +44,7 @@ const categorizePost = (tags = []) => {
       <p class="page-lede">{t('blog.lede')}</p>
     </header>
 
-    <ul class="filter-bar" role="tablist" aria-label="News categories">
+    <ul class="filter-bar" aria-label="News categories">
       <li>
         <button
           type="button"
@@ -99,6 +99,7 @@ const categorizePost = (tags = []) => {
             imageLight={coverFor('blog', post.id).light}
             index={i + 1}
             kind={formatDate(post.data.date)}
+            level={2}
             category={categorizePost(post.data.tags)}
           />
         ))

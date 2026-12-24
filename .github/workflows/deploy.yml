@@ -49,6 +49,11 @@ jobs:
       - name: Check internal links
         run: npm run check:links
 
+      # Lighthouse's accessibility audit on one page of each kind, light and
+      # dark: anything below 100 fails the deploy. Uses the runner's Chrome.
+      - name: Check accessibility
+        run: npm run check:a11y
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

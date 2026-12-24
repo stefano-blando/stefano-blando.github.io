@@ -12,7 +12,9 @@ import { Image } from 'astro:assets';
  * `index` prints as a plate number: this is a dossier of work, and numbering
  * it says so more cheaply than any decoration would.
  */
-const { href, title, summary, tags = [], image, imageLight, index, kind, category, topic, links = [] } = Astro.props;
+// `level`: the title's heading rank, 3 under a section heading (Projects), 2 on a page with none (News).
+const { href, title, summary, tags = [], image, imageLight, index, kind, category, topic, links = [], level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
 const displayTopic = topic || category;
 ---
 
@@ -32,9 +34,9 @@ const displayTopic = topic || category;
 
   <div class="card-body">
     {kind && <span class="card-kind">{kind}</span>}
-    <h3 class="card-title">
+    <Heading class="card-title">
       <a class="card-title-link" href={href}>{title}</a>
-    </h3>
+    </Heading>
     <p class="card-summary">{summary}</p>
     {
       tags.length > 0 && (

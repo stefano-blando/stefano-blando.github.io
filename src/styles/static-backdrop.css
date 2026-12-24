@@ -278,6 +278,13 @@
   color: var(--gold);
 }
 
+/* Light theme: the accent is 4.6:1 on paper but 4.1:1 on a tinted label; a
+   12% darker shade of the same hue brings small text to 5:1. */
+html[data-theme="light"] .page-kicker,
+html[data-theme="light"] .card-kind {
+  color: color-mix(in srgb, var(--gold) 88%, #000);
+}
+
 .page-head h1 em {
   font-family: inherit;
   font-style: normal;
@@ -1545,6 +1552,8 @@ a.award-title:hover {
 .site-footer a {
   color: var(--dim);
   text-decoration: none;
+  /* A 24px touch target without moving the text. */
+  padding-block: 0.25rem;
 }
 
 .site-footer a:hover {
@@ -1570,6 +1579,12 @@ a.award-title:hover {
 .site-footer-legal {
   grid-column: 1 / -1;
   font-size: 0.76rem;
+}
+
+/* A link inside running text needs more than colour to stand out. */
+.site-footer-legal a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 /* ---- About -------------------------------------------------------------- */
