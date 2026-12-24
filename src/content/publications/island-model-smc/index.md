@@ -52,7 +52,7 @@ links:
   - name: Presentation Recap
     url: /blog/mars-etaps-2026-presentation/
   - name: Interactive Explorer
-    url: /island-model-app/
+    url: /projects/island-model-smc/#interactive-explorer
   - name: Code
     url: https://github.com/andrea-vandin/MultiVeStA
 ---

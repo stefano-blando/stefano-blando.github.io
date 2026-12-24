@@ -33,7 +33,7 @@ projects:
   - robust-portfolio-optimization
 links:
   - name: Interactive Explorer
-    url: /pfse-app/
+    url: /projects/robust-portfolio-optimization/#interactive-explorer
   - name: Supervisor
     url: https://economia.uniroma2.it/faculty/563/farcomeni-alessio
   - name: Code

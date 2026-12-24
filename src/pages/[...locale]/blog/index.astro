@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import WorkCard from '../../../components/WorkCard.astro';
+import { coverFor } from '../../../lib/covers.js';
 import { collectionFor } from '../../../i18n/content.js';
 import { useTranslations, localise } from '../../../i18n/ui.js';
 import { localePaths, alternatesFor } from '../../../i18n/routes.js';
@@ -14,11 +15,6 @@ const t = useTranslations(lang);
 
 const posts = (await collectionFor('blog', lang)).sort((a, b) => b.data.date - a.data.date);
 
-const covers = import.meta.glob('../../../content/blog/*/featured.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
-const coverFor = (slug) =>
-  Object.entries(covers).find(([path]) => path.includes(`/${slug}/`))?.[1]?.default;
 
 /** Dates read in the language of the page, not in the language of the build. */
 const LOCALES = { en: 'en-GB', it: 'it-IT' };
@@ -99,7 +95,8 @@ const categorizePost = (tags = []) => {
             title={post.data.title}
             summary={post.data.summary}
             tags={post.data.tags}
-            image={coverFor(post.id)}
+            image={coverFor('blog', post.id).dark}
+            imageLight={coverFor('blog', post.id).light}
             index={i + 1}
             kind={formatDate(post.data.date)}
             category={categorizePost(post.data.tags)}

@@ -17,7 +17,7 @@ tags:
 links:
   - icon: hero/play-circle
     name: Interactive Explorer
-    url: /island-model-app/
+    url: /projects/island-model-smc/#interactive-explorer
   - icon: hero/document-text
     name: Proceedings
     url: https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?MARS2026.2
@@ -53,11 +53,11 @@ Standard Monte Carlo analysis uses a fixed number of simulation runs with no for
 
 Our analysis confirms the **optimality of moderate exploration** (ε ≈ 0.1), reproduces all stylized facts of the original model, and establishes through Welch t-test counterfactual analysis that 6 out of 7 pairwise parameter comparisons yield statistically distinguishable growth trajectories. The single exception (ρ=3.0 vs ρ=5.0) reveals a **saturation effect** in knowledge locality.
 
-## Interactive Explorer
+## Interactive explorer
 
-The interactive app lets you explore the model live: watch agents move across the technology landscape, observe imitation cascades and exploration events, run MultiVeStA sensitivity analysis on α, φ, and ρ, and see how the sequential sampling converges.
+<div data-widget="island-model"></div>
+<p class="figure-caption">Top: a simplified island model running in your browser. Twenty agents start on one island of a lattice where islands hide with probability 0.1 and pay more the farther they lie from the origin; miners stay, imitators travel to a better island they hear about (the signal fades with distance), explorers wander and may discover a new one. Set ε, the chance a miner turns explorer: at 0 the economy never leaves its first islands. The run's numbers are its own. Right: the paper's MultiVeStA estimate of the average growth rate at t = 201 for each ε, with the slider's ε marked. Below: the paper's E[log GDP] with 95% intervals for the values of α, φ and ρ whose estimates converged.</p>
 
-* **[Open Interactive Explorer](/island-model-app/)**
 * **[Read the proceedings version](https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?MARS2026.2)**
 * **[View the publication page](/publications/island-model-smc/)**
 * **[MultiVeStA on GitHub](https://github.com/andrea-vandin/MultiVeStA)**

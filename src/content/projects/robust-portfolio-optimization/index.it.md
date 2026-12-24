@@ -19,7 +19,7 @@ links:
     url: https://github.com/stefano-blando/robust-portfolio-optimization
   - icon: hero/play-circle
     name: Interactive Explorer
-    url: /pfse-app/
+    url: /it/projects/robust-portfolio-optimization/#esplora-lo-stimatore
   - icon: hero/document-text
     name: Paper
     url: /publications/robust-port-opt/
@@ -40,8 +40,7 @@ Validato attraverso tre stadi complementari:
 - **Cinque scenari di stress:** PFSE rank-1 in tutti gli scenari, Sharpe medio 1.67 vs 1.39 (+20%), minima variabilita della performance (CoV 0.041 vs 0.064)
 - **Valore economico:** $72M di benefici in periodi normali + $93M in periodi di stress per ogni portafoglio da $1B, rapporto benefici-costi 31:1
 
-## Interactive Explorer
+## Esplora lo stimatore
 
-L'app interattiva permette di esplorare tutti i risultati: eseguire live l'algoritmo di stima PFSE, confrontare i metodi all'aumentare della contaminazione, esaminare la scalabilita computazionale e ispezionare i rendimenti cumulati dell'S&P 500 nei quattro regimi di mercato.
-
-**[Apri l'Interactive Explorer](/pfse-app/)**
+<div data-widget="pfse"></div>
+<p class="figure-caption">Perché lo stimatore di covarianza conta. Due titoli, 240 giorni simulati con correlazione 0,65. Aumenta la quota di giorni colpiti da una perturbazione, o trascina il gruppo perturbato: la covarianza campionaria (tratteggiata) segue ogni giorno anomalo e la sua correlazione crolla, mentre la stima robusta (continua: minimo determinante della covarianza sul 75% dei giorni, quindi breakdown point del 25%, la garanzia che PFSE conserva facendo il passo robusto nello spazio dei fattori) resta sui giorni ordinari e segnala gli altri. Tutto è calcolato dal vivo nella pagina; nessun risultato dell'articolo è riportato nel grafico.</p>

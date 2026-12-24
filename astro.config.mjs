@@ -54,6 +54,10 @@ function getLegacyRedirects() {
     '/tags': '/',
     '/en/categories': '/',
     '/categories': '/',
+    // The standalone apps (until 24 Dec 2026), now figures on their project pages.
+    '/island-model-app': '/projects/island-model-smc/#interactive-explorer',
+    '/pfse-app': '/projects/robust-portfolio-optimization/#interactive-explorer',
+    '/multi-agent-orchestration-app': '/projects/multi-agent-orchestration/#interactive-explorer',
   };
 
   const pillars = ['agents', 'world', 'flows', 'rules', 'trust', 'purpose'];

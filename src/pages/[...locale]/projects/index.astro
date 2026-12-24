@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import WorkCard from '../../../components/WorkCard.astro';
+import { coverFor } from '../../../lib/covers.js';
 import { collectionFor } from '../../../i18n/content.js';
 import { useTranslations, localise } from '../../../i18n/ui.js';
 import { localePaths, alternatesFor } from '../../../i18n/routes.js';
@@ -20,11 +21,6 @@ const projects = (await collectionFor('projects', lang)).sort((a, b) => b.data.d
  * migrated, so they are picked up by path instead of being declared. One image
  * serves both languages — a translation does not need its own photograph.
  */
-const covers = import.meta.glob('../../../content/projects/*/featured.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
-const coverFor = (slug) =>
-  Object.entries(covers).find(([path]) => path.includes(`/${slug}/`))?.[1]?.default;
 
 const categoryOf = (tags = []) => {
   const lower = tags.map((t) => t.toLowerCase());
@@ -100,7 +96,8 @@ const categoryOf = (tags = []) => {
             title={project.data.title}
             summary={project.data.summary}
             tags={project.data.tags}
-            image={coverFor(project.id)}
+            image={coverFor('projects', project.id).dark}
+            imageLight={coverFor('projects', project.id).light}
             index={i + 1}
             category={categoryOf(project.data.tags)}
             links={project.data.links}

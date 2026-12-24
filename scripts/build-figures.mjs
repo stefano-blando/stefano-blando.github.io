@@ -21,7 +21,7 @@ import { homedir, tmpdir } from 'node:os';
 const here = dirname(fileURLToPath(import.meta.url));
 const W = 1600, H = 1000;
 
-const C = {
+const DARK_C = {
   ground: '#17181C',
   faint: 'rgba(147,163,181,0.10)',
   dim: 'rgba(147,163,181,0.32)',
@@ -29,7 +29,7 @@ const C = {
   bright: '#E8EEF5',
 };
 /** Pillar colours: caos.blando pigments, lifted where needed to read on the dark ground. */
-export const PILLAR = {
+const DARK_PILLAR = {
   agents: '#EE5D2B', // vermiglio
   world: '#5B8BE0', // lapislazzuli
   flows: '#D3A043', // ocra
@@ -38,6 +38,31 @@ export const PILLAR = {
   purpose: '#4FB3AC', // verderame
   side: '#A6BBD2', // side projects: the ice of the wallpaper's glow
 };
+
+/** The light theme (travertino): the same figures drawn in ink on paper, pillars in the
+ *  caos.blando pigments at their paper strength (every one ≥ 3:1 on the ground). */
+const LIGHT_C = {
+  ground: '#ECE4D4',
+  faint: 'rgba(42,33,28,0.09)',
+  dim: 'rgba(42,33,28,0.30)',
+  mid: '#76828D',
+  bright: '#2A211C',
+};
+const LIGHT_PILLAR = {
+  agents: '#E44A08', // vermiglio
+  world: '#2D52B3', // lapislazzuli
+  flows: '#A97416', // ocra
+  rules: '#973069', // porpora
+  trust: '#3F7A4E', // salvia, one step darker for paper
+  purpose: '#287D79', // verderame
+  side: '#5E7390', // ardesia
+};
+export const PILLAR = DARK_PILLAR;
+let C = DARK_C;
+const THEMES = [
+  { file: 'featured.png', c: DARK_C, pillar: DARK_PILLAR },
+  { file: 'featured-light.png', c: LIGHT_C, pillar: LIGHT_PILLAR },
+];
 
 // ---- seeded rng ----
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -317,7 +342,30 @@ function textCA(r, col) {
   return { svg: frame(s), cap: `correspondence analysis · simulated lexical table, ${words.length} words × ${K} rating classes · axes 1–2: ${pct(0)}% and ${pct(1)}% of inertia` };
 }
 
+// ---- warming-matched resampling (climate emulation): a pool of simulated years at their global
+// warming, a target path, and the pool years drawn for one target year by a Gaussian kernel ----
+function analogs(r, col) {
+  const Y0 = 1950, Y1 = 2100, ends = [1.1, 3.6, 4.6], target = 2.6, sig = 0.12, bw = 0.3, tY = 2072, M = 40;
+  const ramp = (y, end) => (y <= 2014 ? 1.1 * ((y - Y0) / 64) ** 2 : 1.1 + (end - 1.1) * (1 - Math.exp(-(y - 2014) / (end < 2 ? 18 : 70))) / (1 - Math.exp(-86 / (end < 2 ? 18 : 70))));
+  const noisy = (end) => { let e = 0; return Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { e = 0.55 * e + sig * gauss(r); return [Y0 + i, ramp(Y0 + i, end) + e]; }); };
+  const hist = noisy(1.1).filter(([y]) => y <= 2014), pool = [...hist];
+  for (const end of ends) pool.push(...noisy(end).filter(([y]) => y > 2014));
+  const tgt = Array.from({ length: Y1 - 2014 }, (_, i) => [2015 + i, ramp(2015 + i, target)]), g = ramp(tY, target);
+  const w = pool.map(([, v]) => Math.exp(-0.5 * ((v - g) / bw) ** 2)), drawn = new Set();
+  while (drawn.size < M) { let u = r() * w.reduce((a, b, i) => a + (drawn.has(i) ? 0 : b), 0); for (let i = 0; i < w.length; i++) { if (drawn.has(i)) continue; u -= w[i]; if (u <= 0) { drawn.add(i); break; } } }
+  const X = (y) => 140 + (1340 * (y - Y0)) / (Y1 - Y0), Yv = (v) => 860 - (700 * (v + 0.4)) / 5.4;
+  let s = axes();
+  s += `<rect x="140" y="${f(Yv(g + bw))}" width="1340" height="${f(Yv(g - bw) - Yv(g + bw))}" fill="${col}" fill-opacity="0.12"/>`;
+  s += `<path d="M${f(X(tY))},140V860" stroke="${C.dim}" stroke-width="2" stroke-dasharray="6 10"/>`;
+  pool.forEach(([y, v], i) => { if (!drawn.has(i)) s += `<circle cx="${f(X(y))}" cy="${f(Yv(v))}" r="4.5" fill="${C.mid}" fill-opacity="0.38"/>`; });
+  for (const i of drawn) { const [y, v] = pool[i]; s += `<path d="M${f(X(y))},${f(Yv(v))}L${f(X(tY))},${f(Yv(g))}" stroke="${col}" stroke-opacity="0.16" stroke-width="1.5"/><circle cx="${f(X(y))}" cy="${f(Yv(v))}" r="7" fill="${col}"/>`; }
+  s += `<path d="${poly(tgt.map(([y, v]) => [X(y), Yv(v)]))}" fill="none" stroke="${C.bright}" stroke-width="4"/>`;
+  s += `<circle cx="${f(X(tY))}" cy="${f(Yv(g))}" r="11" fill="${C.bright}" stroke="${C.ground}" stroke-width="4"/>`;
+  return { svg: frame(s), cap: `simulated global warming of ${pool.length} pool years (historical + 3 scenarios) · target path · ${M} warming-matched draws for ${tY}` };
+}
+
 const FIGURES = {
+  'projects/climx-climate-emulator': { fn: analogs, pillar: 'side' },
   'projects/advanced-recommender-system': { fn: matrix, pillar: 'side' },
   'projects/ai-photo-editor': { fn: segmentation, pillar: 'side' },
   'projects/gas-network-risk-forecasting': { fn: fan, pillar: 'flows' },
@@ -336,6 +384,8 @@ const FIGURES = {
   'blog/mars-etaps-2026-acceptance': { fn: smcRuns, pillar: 'trust', seed: 'publications/island-model-smc' },
   'blog/microsoft-ai-dev-days-risksentinel': { fn: (r, c) => network(r, c, 'contagion'), pillar: 'flows' },
   'blog/cultore-della-materia-tor-vergata': { fn: textCA, pillar: 'trust' },
+  'blog/climx-results-2026': { fn: analogs, pillar: 'side', seed: 'projects/climx-climate-emulator' },
+  'blog/enveda-casmi26-bronze': { fn: (r, c) => embedding(r, c, 'retrieval'), pillar: 'side' },
   'publications/island-model-smc': { fn: smcRuns, pillar: 'trust' },
   'publications/agentic-llm-formalization': { fn: crowd, pillar: 'trust' },
   'publications/tdl-challenge-2026': { fn: (r, c) => network(r, c, 'communities'), pillar: 'world' },
@@ -353,12 +403,16 @@ function findChrome() {
 const chrome = findChrome(), tmp = join(tmpdir(), 'site-figures'); mkdirSync(tmp, { recursive: true });
 const captions = {};
 for (const [id, { fn, pillar, seed }] of Object.entries(FIGURES)) {
-  const s = hash(seed ?? id), { svg, cap } = fn(mulberry(s), PILLAR[pillar]);
-  const svgPath = join(tmp, id.replace('/', '__') + '.svg'), out = join(here, '../src/content', id, 'featured.png');
-  writeFileSync(svgPath, svg);
+  const s = hash(seed ?? id);
   for (const ext of ['jpg', 'jpeg', 'webp']) rmSync(join(here, '../src/content', id, `featured.${ext}`), { force: true });
-  execFileSync(chrome, ['--no-sandbox', '--hide-scrollbars', `--window-size=${W},${H}`, `--screenshot=${out}`, `file://${svgPath}`], { stdio: 'ignore' });
-  captions[id] = { pillar, caption: `fig. · ${cap} · seed ${s % 1000}` };
-  console.log(`${id}: ${cap}`);
+  // Same seed per theme, so the light cover is the dark one's exact twin.
+  for (const theme of THEMES) {
+    C = theme.c;
+    const { svg, cap } = fn(mulberry(s), theme.pillar[pillar]);
+    const svgPath = join(tmp, `${id.replace('/', '__')}__${theme.file}.svg`), out = join(here, '../src/content', id, theme.file);
+    writeFileSync(svgPath, svg);
+    execFileSync(chrome, ['--no-sandbox', '--hide-scrollbars', `--window-size=${W},${H}`, `--screenshot=${out}`, `file://${svgPath}`], { stdio: 'ignore' });
+    if (theme.file === 'featured.png') { captions[id] = { pillar, caption: `fig. · ${cap} · seed ${s % 1000}` }; console.log(`${id}: ${cap}`); }
+  }
 }
 writeFileSync(join(here, '../src/data/figures.json'), `${JSON.stringify(captions, null, 2)}\n`);

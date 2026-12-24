@@ -1,0 +1,322 @@
+/*
+ * The widget kit's look: every interactive figure on the site (ClimX globe and
+ * dial, island model, PFSE, orchestration, contagion, crash network) is built
+ * from these pieces, so they read as one family in both themes. Colours are
+ * only the palette's variables; halos are mixed from them with color-mix, so
+ * nothing here names a hex value.
+ */
+
+.wk {
+  --wk-accent: var(--gold);
+  --wk-mark: var(--mark);
+  margin: 2.2rem 0 0.6rem;
+  font-family: var(--mono);
+  color: var(--paper);
+}
+
+.wk-frame {
+  position: relative;
+  border: 1px solid var(--line);
+  background: rgba(var(--scrim-rgb), 0.62);
+  padding: 1.1rem 1.1rem 0.9rem;
+  overflow: hidden;
+}
+
+html[data-theme='light'] .wk-frame {
+  background: color-mix(in srgb, var(--raised) 70%, transparent);
+}
+
+/* Until its module arrives a widget holds its space, so the page does not jump. */
+[data-widget]:not([data-ready]) {
+  min-height: 22rem;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--paper) 4%, transparent), transparent) 0 0 / 40% 100% no-repeat,
+    rgba(var(--scrim-rgb), 0.4);
+  animation: wk-shimmer 1.6s linear infinite;
+}
+
+@keyframes wk-shimmer {
+  from { background-position: -40% 0, 0 0; }
+  to { background-position: 140% 0, 0 0; }
+}
+
+/* Head: one big number and its stats. */
+.wk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.4rem 1.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.wk-big {
+  font-family: var(--sans);
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-stat {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.wk-stat b {
+  display: block;
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-stat b.wk-hot {
+  color: var(--wk-accent);
+}
+
+.wk canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+/* Controls: play, a slider, segmented choices. */
+.wk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.6rem;
+}
+
+.wk-btn,
+.wk-seg button {
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.42rem 0.8rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.wk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 5.4rem;
+}
+
+.wk-btn svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.wk-btn:hover,
+.wk-btn:focus-visible,
+.wk-seg button:hover,
+.wk-seg button:focus-visible {
+  border-color: var(--wk-accent);
+  color: var(--wk-accent);
+  outline: none;
+}
+
+.wk-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  /* Shared borders that still line up when the row wraps. */
+  padding: 0 1px 1px 0;
+}
+
+.wk-seg button {
+  position: relative;
+  margin: 0 -1px -1px 0;
+}
+
+.wk-seg button[aria-pressed='true'] {
+  z-index: 1;
+  color: var(--wk-accent);
+  border-color: var(--wk-accent);
+  background: color-mix(in srgb, var(--wk-accent) 10%, transparent);
+}
+
+.wk-seg button:hover,
+.wk-seg button:focus-visible {
+  z-index: 2;
+}
+
+.wk-range {
+  flex: 1;
+  min-width: 8rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  height: 1.6rem;
+  cursor: pointer;
+}
+
+.wk-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line);
+}
+
+.wk-range::-moz-range-track {
+  height: 2px;
+  background: var(--line);
+}
+
+.wk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--wk-accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--wk-accent) 16%, transparent),
+    0 0 18px color-mix(in srgb, var(--wk-accent) 45%, transparent);
+}
+
+.wk-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wk-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wk-accent) 16%, transparent);
+}
+
+.wk-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--wk-accent) 30%, transparent);
+}
+
+.wk-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.wk-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  min-width: 3.2rem;
+}
+
+/* Legend: a swatch and a word, the swatch drawn with currentColor. */
+.wk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.wk-legend span::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.45rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sw, var(--muted));
+}
+
+.wk-legend span.wk-line::before {
+  width: 16px;
+  height: 2px;
+  border-radius: 0;
+}
+
+.wk-legend span.wk-band::before {
+  width: 16px;
+  height: 8px;
+  border-radius: 0;
+  opacity: 0.45;
+}
+
+/* Hover readout. */
+.wk-tip {
+  position: absolute;
+  pointer-events: none;
+  font-size: 0.66rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--veil);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  transform: translate(-50%, -130%);
+  z-index: 3;
+}
+
+/* Small multiples and side panels. */
+.wk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.wk-card {
+  border: 1px solid var(--line);
+  padding: 0.8rem 0.9rem;
+  font-size: 0.72rem;
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+.wk-card h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wk-accent);
+  font-weight: 500;
+}
+
+.wk-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .wk-big {
+    font-size: 2rem;
+  }
+
+  .wk-head {
+    gap: 0.3rem 1rem;
+  }
+
+  .wk-stat b {
+    font-size: 1rem;
+  }
+
+  .wk-frame {
+    padding: 0.85rem 0.75rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-widget]:not([data-ready]) {
+    animation: none;
+  }
+}

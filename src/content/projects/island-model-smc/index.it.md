@@ -17,7 +17,7 @@ tags:
 links:
   - icon: hero/play-circle
     name: Interactive Explorer
-    url: /island-model-app/
+    url: /it/projects/island-model-smc/#esplora-il-modello
   - icon: hero/document-text
     name: Proceedings
     url: https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?MARS2026.2
@@ -53,11 +53,11 @@ L'analisi Monte Carlo standard usa un numero fisso di simulazioni senza garanzie
 
 La nostra analisi conferma l'**ottimalita di un'esplorazione moderata** (ε ≈ 0.1), riproduce tutti gli stylized facts del modello originale e stabilisce tramite analisi controfattuale con Welch t-test che 6 confronti su 7 tra coppie di parametri producono traiettorie di crescita statisticamente distinguibili. L'unica eccezione (ρ=3.0 vs ρ=5.0) rivela un **effetto di saturazione** nella localita della conoscenza.
 
-## Interactive Explorer
+## Esplora il modello
 
-L'app interattiva permette di esplorare il modello dal vivo: osservare gli agenti muoversi nel paesaggio tecnologico, seguire le cascata di imitazione e gli eventi di esplorazione, eseguire l'analisi di sensibilita MultiVeStA su α, φ e ρ, e vedere come converge il campionamento sequenziale.
+<div data-widget="island-model"></div>
+<p class="figure-caption">In alto: un modello a isole semplificato che gira nel browser. Venti agenti partono da un'isola di un reticolo in cui le isole sono nascoste con probabilità 0,1 e rendono di più quanto più sono lontane dall'origine; i minatori restano, gli imitatori raggiungono un'isola migliore di cui ricevono notizia (il segnale si attenua con la distanza), gli esploratori vagano e possono scoprirne una nuova. Scegli ε, la probabilità che un minatore diventi esploratore: a 0 l'economia non lascia mai le prime isole. I numeri della simulazione sono solo suoi. A destra: la stima MultiVeStA dell'articolo del tasso di crescita medio a t = 201 per ogni ε, con l'ε scelto segnato. Sotto: E[log PIL] dell'articolo con intervalli al 95% per i valori di α, φ e ρ le cui stime sono arrivate a convergenza.</p>
 
-* **[Apri l'Interactive Explorer](/island-model-app/)**
 * **[Leggi la versione nei proceedings](https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?MARS2026.2)**
-* **[Vai alla pagina della pubblicazione](/publications/island-model-smc/)**
-* **[MultiVeStA on GitHub](https://github.com/andrea-vandin/MultiVeStA)**
+* **[Vai alla pagina della pubblicazione](/it/publications/island-model-smc/)**
+* **[MultiVeStA su GitHub](https://github.com/andrea-vandin/MultiVeStA)**

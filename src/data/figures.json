@@ -1,4 +1,8 @@
 {
+  "projects/climx-climate-emulator": {
+    "pillar": "side",
+    "caption": "fig. · simulated global warming of 323 pool years (historical + 3 scenarios) · target path · 40 warming-matched draws for 2072 · seed 863"
+  },
   "projects/advanced-recommender-system": {
     "pillar": "side",
     "caption": "fig. · 22×36 ratings · 18% observed · rank-3 completion · seed 528"
@@ -70,6 +74,14 @@
   "blog/cultore-della-materia-tor-vergata": {
     "pillar": "trust",
     "caption": "fig. · correspondence analysis · simulated lexical table, 40 words × 5 rating classes · axes 1–2: 94% and 4% of inertia · seed 720"
+  },
+  "blog/climx-results-2026": {
+    "pillar": "side",
+    "caption": "fig. · simulated global warming of 323 pool years (historical + 3 scenarios) · target path · 40 warming-matched draws for 2072 · seed 863"
+  },
+  "blog/enveda-casmi26-bronze": {
+    "pillar": "side",
+    "caption": "fig. · 420 passages · query and its 8 nearest neighbours · seed 928"
   },
   "publications/island-model-smc": {
     "pillar": "trust",

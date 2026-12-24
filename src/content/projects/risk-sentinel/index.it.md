@@ -31,6 +31,9 @@ Cio che fa funzionare il progetto e la combinazione di livelli che spesso restan
 
 Il risultato e un prototipo pratico per il **monitoraggio del rischio sistemico**, a cavallo tra finanza quantitativa, sistemi complessi e supporto decisionale assistito da AI.
 
+<div data-widget="contagion" data-src="/data/networks-shock.json"></div>
+<p class="figure-caption">La cascata DebtRank di RiskSentinel sulla rete reale dei titoli. Ogni punto è uno di 186 titoli S&P 500, collocato in base a come si è mosso con gli altri nel 2015–2024; due titoli sono collegati quando la loro correlazione a 60 giorni supera 0,3 in valore assoluto, come nell'app. Clicca un titolo per colpirlo: lo stress si propaga a ondate, e ogni titolo sotto stress ne trasmette una quota, pesata per la correlazione, una sola volta. In tutte e tre le date lo shock finisce per raggiungere ogni titolo; cambia il modo. A novembre 2017 (12% delle coppie collegate) uno shock a JPMorgan raggiunge 40 titoli direttamente e gli altri con altre due ondate; a marzo 2020 (97% collegate) la sola prima ondata ne raggiunge 184 su 185. Un'illustrazione del meccanismo su correlazioni reali, non una previsione.</p>
+
 Puoi esplorare il progetto qui:
 * **[Repository](https://github.com/stefano-blando/risk-sentinel)**
 * **[App](https://risk-sentinel-stefanoblando.streamlit.app/)**

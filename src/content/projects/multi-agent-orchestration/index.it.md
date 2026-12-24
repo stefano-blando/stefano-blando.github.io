@@ -19,7 +19,7 @@ links:
     url: https://github.com/stefano-blando/multi-agent-orchestration
   - icon: hero/play-circle
     name: Runtime Explorer
-    url: /multi-agent-orchestration-app/
+    url: /it/projects/multi-agent-orchestration/#esplora-il-runtime
 ---
 
 Questo progetto puo essere letto come un sistema di **coordinamento economico in tempo reale** sotto fasi mutevoli, informazione parziale e vincoli temporali stringenti.
@@ -30,10 +30,7 @@ Cio che rende interessante il progetto non e solo l'uso di piu agenti, ma il mod
 
 In pratica, e un buon esempio di progetto in cui il design agentico doveva poggiare sull'affidabilita esecutiva e non soltanto su prompting generico. Il pattern piu profondo e il **coordinamento basato su aste con vincoli di inventario e gestione della domanda**.
 
-## Interactive Explorer
+## Esplora il runtime
 
-L'app interattiva si concentra sul nucleo ingegneristico del progetto: event loop live, stato runtime condiviso, interazione stilizzata tra agenti, agenti specifici per fase, partizionamento delle capacita, memoria limitata e replay dei KPI.
-
-E presentata intenzionalmente come **runtime architecture explorer**, non come una falsa dashboard di benchmark. L'obiettivo e rendere leggibile la logica di orchestrazione nello stesso linguaggio visivo usato per le app Island Model e PFSE, con enfasi su coordinamento, aste e fulfillment.
-
-**[Apri il Runtime Explorer](/multi-agent-orchestration-app/)**
+<div data-widget="orchestration"></div>
+<p class="figure-caption">Il ciclo operativo del runtime. In ognuna delle quattro fasi i messaggi percorrono i collegamenti di quella fase e gli agenti che raggiungono si accendono; le linee tenui sono il cablaggio completo tra le fasi. Clicca una fase per fermarla. Uno schema dell'architettura, non un benchmark: nessun punteggio è mostrato.</p>

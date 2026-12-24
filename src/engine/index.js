@@ -119,6 +119,16 @@ export class UniverseEngine {
       });
     }
 
+    // Light or dark: read now, and eased toward on every switch.
+    this.light = document.documentElement.dataset.theme === 'light' ? 1 : 0;
+    this.lightTarget = this.light;
+    this.onTheme = (e) => {
+      this.lightTarget = e.detail === 'light' ? 1 : 0;
+      if (this.reducedMotion) this.light = this.lightTarget;
+    };
+    window.addEventListener('themechange', this.onTheme);
+    this.applyLight();
+
     this.bindEvents();
     this.readShape();
 
@@ -300,6 +310,7 @@ export class UniverseEngine {
     this.ambient.update(this.time, 1 + this.weight * 0.5);
     this.swarm.update(this.time, dt);
 
+    this.updateLight(dt);
     if (this.postfx) this.postfx.render();
     else this.renderer.render(this.scene, this.camera);
 
@@ -328,6 +339,24 @@ export class UniverseEngine {
    * The page gradient follows the section too. Without it the scrim stays one
    * colour while everything behind it shifts, and the seam becomes obvious.
    */
+  /**
+   * Light theme: the finishing pass turns light into ink (postfx), and the
+   * low-quality path, which has no finishing pass, inverts the canvas in CSS
+   * and multiplies it onto the paper.
+   */
+  applyLight() {
+    this.postfx?.setLight(this.light);
+    this.canvas.classList.toggle('scene-paper', !this.postfx && this.light > 0.5);
+  }
+
+  updateLight(dt) {
+    if (this.light === this.lightTarget) return;
+    const k = 1 - Math.exp(-5 * dt);
+    this.light += (this.lightTarget - this.light) * k;
+    if (Math.abs(this.lightTarget - this.light) < 0.002) this.light = this.lightTarget;
+    this.applyLight();
+  }
+
   updateScrim(dt) {
     if (!this.scrimTarget) return;
 
@@ -388,6 +417,7 @@ export class UniverseEngine {
   dispose() {
     this.running = false;
     window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('themechange', this.onTheme);
     window.removeEventListener('pointermove', this.onPointerMove);
     this.canvas.removeEventListener('webglcontextlost', this.onContextLost);
     this.ambient.dispose();

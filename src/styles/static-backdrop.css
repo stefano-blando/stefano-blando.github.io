@@ -89,7 +89,7 @@
   background: rgba(var(--scrim-rgb), 0.75);
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
 }
 
 .index-list a {
@@ -314,7 +314,7 @@
   transform: translateY(-4px);
   border-color: var(--gold);
   background: rgba(var(--scrim-rgb), 0.75);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--gold);
+  box-shadow: 0 16px 36px -12px rgba(var(--shadow-rgb), calc(0.6 * var(--shadow-k))), 0 0 0 1px var(--gold);
 }
 
 .card-link {
@@ -525,7 +525,7 @@
   background: rgba(var(--scrim-rgb), 0.75);
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
 }
 
 /* The year as a rail down the left: a bibliography's own way of being read. */
@@ -857,6 +857,16 @@
 }
 
 /* The card promised an image; the page has to deliver it. */
+/* One cover per theme: a hidden lazy image is never fetched. */
+.cover-light,
+html[data-theme='light'] .cover-dark {
+  display: none;
+}
+
+html[data-theme='light'] .cover-light {
+  display: block;
+}
+
 .detail-cover {
   margin: 2.6rem 0 0;
   border: 1px solid var(--line);
@@ -1037,7 +1047,7 @@
   background: rgba(var(--scrim-rgb), 0.75);
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
 }
 
 .cv-entry::before {
@@ -1212,7 +1222,7 @@
   background: rgba(var(--scrim-rgb), 0.75);
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 28px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
 }
 
 .award-year {
@@ -1277,7 +1287,7 @@ a.award-title:hover {
   background: rgba(var(--scrim-rgb), 0.7);
   border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px -10px rgba(var(--shadow-rgb), calc(0.45 * var(--shadow-k)));
 }
 
 .skill-group-name {
@@ -1404,7 +1414,7 @@ a.award-title:hover {
   border-color: var(--gold);
   background: rgba(var(--scrim-rgb), 0.8);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px -10px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
 }
 
 .cv-callout-figure {

@@ -29,6 +29,7 @@ export const UI = {
     'lang.name': 'English',
     'lang.switch': 'Italiano',
     'lang.switchLabel': 'Leggi in italiano',
+    'theme.toggle': 'Light or dark theme',
 
     'nav.research': 'Research',
     'nav.projects': 'Projects',
@@ -184,6 +185,7 @@ export const UI = {
     'lang.name': 'Italiano',
     'lang.switch': 'English',
     'lang.switchLabel': 'Read in English',
+    'theme.toggle': 'Tema chiaro o scuro',
 
     'nav.research': 'Ricerca',
     'nav.projects': 'Progetti',

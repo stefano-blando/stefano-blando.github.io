@@ -20,6 +20,13 @@ body {
   pointer-events: none;
 }
 
+/* Light theme without the finishing pass (low quality): light on black,
+   inverted, multiplied onto the paper — black becomes the page, light ink. */
+#universe.scene-paper {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}
+
 body[data-scene='off'] #universe {
   display: none;
 }
@@ -249,6 +256,75 @@ body[data-scene='off'] #universe {
    panel on a phone, where the bar has no room for it. */
 .lang-switch-panel {
   display: none;
+}
+
+/* Light or dark: one glyph at a time, the one you would switch to. */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--paper);
+  opacity: 0.76;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle:hover {
+  color: var(--gold);
+  opacity: 1;
+  border-color: var(--line);
+}
+
+.theme-toggle:active {
+  transform: rotate(-30deg) scale(0.92);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  grid-area: 1 / 1;
+  width: 17px;
+  height: 17px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-icon-moon,
+html[data-theme='light'] .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+
+html[data-theme='light'] .theme-icon-moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* The circle reveal replaces the default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-icon {
+    transition: none;
+  }
 }
 
 .nav-icon {
@@ -484,7 +560,7 @@ h2 {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 26px 60px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k)));
   }
 
   /* A row you can hit with a thumb, not a line of small caps. */
@@ -505,8 +581,7 @@ h2 {
 
   /* The language moves into the panel, where there is room for the word —
      and the empty slot goes with it, or it holds MENU off the edge. */
-  .lang-switch-bar,
-  .masthead-tools {
+  .lang-switch-bar {
     display: none;
   }
 

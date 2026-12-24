@@ -219,5 +219,5 @@ body[data-scene='off'] .journey-rail {
   /* Lifts the circle off a field that may be bright right behind it. */
   box-shadow:
     0 0 0 1px var(--line),
-    0 16px 48px rgba(0, 0, 0, 0.55);
+    0 16px 48px rgba(var(--shadow-rgb), calc(0.55 * var(--shadow-k)));
 }

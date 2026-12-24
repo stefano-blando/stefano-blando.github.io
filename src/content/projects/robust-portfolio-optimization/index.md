@@ -19,7 +19,7 @@ links:
     url: https://github.com/stefano-blando/robust-portfolio-optimization
   - icon: hero/play-circle
     name: Interactive Explorer
-    url: /pfse-app/
+    url: /projects/robust-portfolio-optimization/#interactive-explorer
   - icon: hero/document-text
     name: Paper
     url: /publications/robust-port-opt/
@@ -40,8 +40,7 @@ Validated through three complementary stages:
 - **Five stress scenarios:** PFSE rank-1 across all scenarios, average Sharpe 1.67 vs 1.39 (+20%), lowest performance variability (CoV 0.041 vs 0.064)
 - **Economic value:** $72M normal-period + $93M stress-period benefits per $1B portfolio, benefit-cost ratio 31:1
 
-## Interactive Explorer
+## Interactive explorer
 
-The interactive app lets you explore the full results: run the PFSE estimation algorithm live, compare methods under increasing contamination levels, examine computational scalability, and inspect S&P 500 cumulative returns across all four market regimes.
-
-**[Open Interactive Explorer](/pfse-app/)**
+<div data-widget="pfse"></div>
+<p class="figure-caption">Why the covariance estimator matters. Two assets, 240 simulated days with correlation 0.65. Raise the share of days hit by a disruption, or drag the disrupted cluster: the sample covariance (dashed) follows every outlying day and its correlation collapses, while the robust fit (solid: minimum covariance determinant on 75% of the days, hence a 25% breakdown point, the guarantee PFSE keeps while doing the robust step in factor space) stays with the ordinary days and flags the rest. Everything is computed live in the page; no result of the paper is plotted.</p>

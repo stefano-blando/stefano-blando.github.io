@@ -19,7 +19,7 @@ links:
     url: https://github.com/stefano-blando/multi-agent-orchestration
   - icon: hero/play-circle
     name: Runtime Explorer
-    url: /multi-agent-orchestration-app/
+    url: /projects/multi-agent-orchestration/#interactive-explorer
 ---
 
 This project can be read as a system for **real-time economic coordination** under changing phases, partial information, and hard timing constraints.
@@ -30,10 +30,7 @@ What makes the project interesting is not just the use of multiple agents, but t
 
 In practice, it is a good example of a project where agentic design had to be grounded in execution reliability rather than in generic prompting alone. The deeper pattern is **auction-based coordination with inventory constraints and demand handling**.
 
-## Interactive Explorer
+## Interactive explorer
 
-The interactive app focuses on the engineering core of the project: the live event loop, shared runtime state, stylized agent interaction, phase-specific agents, capability partitioning, bounded memory, and KPI replay.
-
-It is intentionally presented as a **runtime architecture explorer**, not as a fake benchmark dashboard. The goal is to make the orchestration logic legible in the same visual language used for the Island Model and PFSE apps, with emphasis on coordination, auctions, and fulfillment.
-
-**[Open Runtime Explorer](/multi-agent-orchestration-app/)**
+<div data-widget="orchestration"></div>
+<p class="figure-caption">The runtime's operating cycle. In each of the four phases, messages travel along that phase's routes and the agents they reach light up; the faint lines are the full wiring across phases. Click a phase to hold it. An architecture diagram, not a benchmark: no score is shown.</p>

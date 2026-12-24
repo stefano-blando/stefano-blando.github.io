@@ -6,6 +6,7 @@ import '../styles/palette.css';
 import '../styles/scene.css';
 import '../styles/stations.css';
 import '../styles/static-backdrop.css';
+import '../styles/widgets.css';
 
 /**
  * `scene` says whether this page carries the 3D engine. Pages that do not get
@@ -64,7 +65,18 @@ const section = sectionKey ? t(sectionKey) : null;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1E1916" />
+    <meta name="theme-color" content="#18181B" />
+    {/* The theme, before first paint: the reader's last choice, else their
+        system's. Inline so no frame is ever drawn in the wrong colours. */}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#ECE4D4' : '#18181B';
+      })();
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -165,5 +177,45 @@ const section = sectionKey ? t(sectionKey) : null;
     >
       <slot />
     </div>
+    {/* Interactive figures placed in markdown load on approach (widgets/mount.js). */}
+    <script>
+      import '../widgets/mount.js';
+    </script>
+    {/* The toggle. Canvases (scene, globe, graph, widgets) listen for
+        `themechange` and redraw from the CSS variables. The swap opens as a
+        circle from the button where View Transitions exist and motion is
+        welcome; elsewhere it is instant. A stored choice wins over the system;
+        with none stored, the page follows the system live. */}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+        var still = matchMedia('(prefers-reduced-motion: reduce)');
+        function apply(t) {
+          d.dataset.theme = t;
+          meta.content = t === 'light' ? '#ECE4D4' : '#18181B';
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(t === 'light')); });
+          window.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+        }
+        apply(d.dataset.theme);
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var next = d.dataset.theme === 'light' ? 'dark' : 'light';
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            if (!document.startViewTransition || still.matches) return apply(next);
+            var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+            var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            document.startViewTransition(function () { apply(next); }).ready.then(function () {
+              d.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+                { duration: 620, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
+            });
+          });
+        });
+        matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
+          var stored = null;
+          try { stored = localStorage.getItem('theme'); } catch (err) {}
+          if (stored !== 'light' && stored !== 'dark') apply(e.matches ? 'light' : 'dark');
+        });
+      })();
+    </script>
   </body>
 </html>

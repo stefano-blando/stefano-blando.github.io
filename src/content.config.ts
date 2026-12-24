@@ -83,6 +83,9 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     links: z.array(link).default([]),
     image: image.optional(),
+    // An interactive figure that takes the cover's place on the page (the cover still serves
+    // the project list and link previews). An enum: each value is a component in [slug].astro.
+    feature: z.enum(['climx-globe']).optional(),
   }),
 });
 

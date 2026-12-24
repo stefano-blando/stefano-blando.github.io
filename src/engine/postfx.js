@@ -25,6 +25,13 @@ const FINISH_SHADER = {
     tDiffuse: { value: null },
     tParticles: { value: null },
     uPartMix: { value: 1 },
+    // Light theme, 0..1. At 1 the emitted light is read as ink on paper.
+    uLight: { value: 0 },
+    uPaper: { value: new THREE.Color('#ECE4D4') },
+    uInk: { value: new THREE.Color('#2A211C') },
+    uCool: { value: new THREE.Color('#374F8C') },
+    uWarm: { value: new THREE.Color('#E44A08') },
+    uUmber: { value: new THREE.Color('#6A4B2E') },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -37,7 +44,36 @@ const FINISH_SHADER = {
     uniform sampler2D tDiffuse;
     uniform sampler2D tParticles;
     uniform float uPartMix;
+    uniform float uLight;
+    uniform vec3 uPaper;
+    uniform vec3 uInk;
+    uniform vec3 uCool;
+    uniform vec3 uWarm;
+    uniform vec3 uUmber;
     varying vec2 vUv;
+
+    // Light on black, re-read as ink on paper: brightness is how much ink is
+    // laid down, and the pigment follows the hue — warm, saturated light
+    // (the accent) becomes vermiglio, cool light (the threads) lapis, grey
+    // light plain ink. Hue is kept apart from amount, so a faint amber thread
+    // stays a faint vermiglio thread instead of turning brown.
+    vec3 toPaper(vec3 c) {
+      float hi = max(max(c.r, c.g), c.b);
+      float lo = min(min(c.r, c.g), c.b);
+      float sat = (hi - lo) / max(hi, 1e-4);
+      vec3 hue = c / max(hi, 1e-4);
+      float warm = clamp((hue.r - hue.b) * 1.6, 0.0, 1.0);
+      float amount = 1.0 - exp(-hi * 1.9);
+      float chroma = smoothstep(0.12, 0.55, sat);
+      // One protagonist: only the brightest warm marks (the hubs) reach full
+      // vermiglio; the faint web stays umber, as the crowd does in caos.blando.
+      vec3 warmPigment = mix(uUmber, uWarm, smoothstep(0.35, 0.85, amount));
+      vec3 pigment = mix(uInk, mix(uCool, warmPigment, warm), chroma);
+      // Grey light (bokeh, haze) is atmosphere on the dark field; on paper it
+      // would read as smudges, so it lays down less ink.
+      amount *= mix(0.45, 1.0, chroma);
+      return mix(uPaper, pigment, amount);
+    }
 
     float rand(vec2 p) {
       return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -67,6 +103,8 @@ const FINISH_SHADER = {
       // Contrast lifted around a low pivot. Pivoting at 0.5 crushed everything
       // dimmer than mid grey to black, which erased the whole thread web.
       col = (col - 0.28) * 1.15 + 0.28;
+
+      if (uLight > 0.0) col = mix(col, toPaper(max(col, vec3(0.0))), uLight);
 
       col = linearToSRGB(col);
 
@@ -119,6 +157,12 @@ export function createPostFX(renderer, scene, camera, { width, height, trails = 
   return {
     composer,
     bloom,
+    finish,
+    /** 0 = dark, 1 = light; in between while the theme changes. */
+    setLight(v) {
+      finish.uniforms.uLight.value = v;
+      bloom.strength = 0.9 - 0.45 * v;
+    },
     setSize(w, h) {
       composer.setSize(w, h);
       bloom.setSize(w, h);

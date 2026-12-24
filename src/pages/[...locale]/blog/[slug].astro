@@ -6,6 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import { collectionFor, translationsOf } from '../../../i18n/content.js';
 import { useTranslations, localise, LANGS } from '../../../i18n/ui.js';
 import { localePaths } from '../../../i18n/routes.js';
+import { coverFor } from '../../../lib/covers.js';
 
 export async function getStaticPaths() {
   const byLang = Object.fromEntries(
@@ -21,10 +22,7 @@ const { lang, post } = Astro.props;
 const t = useTranslations(lang);
 const { Content } = await render(post);
 
-const covers = import.meta.glob('../../../content/blog/*/featured.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
-const cover = Object.entries(covers).find(([path]) => path.includes(`/${post.id}/`))?.[1]?.default;
+const { dark: cover, light: coverLight } = coverFor('blog', post.id);
 
 const LOCALES = { en: 'en-GB', it: 'it-IT' };
 const formatDate = (date) =>
@@ -81,7 +79,8 @@ const jsonLd = {
     {
       cover && (
         <figure class="detail-cover">
-          <Image src={cover} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />
+          <Image class:list={[coverLight && 'cover-dark']} src={cover} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />
+          {coverLight && <Image class="cover-light" src={coverLight} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />}
           {FIGURES[`blog/${post.id}`] && <figcaption class="figure-caption">{FIGURES[`blog/${post.id}`].caption}</figcaption>}
         </figure>
       )

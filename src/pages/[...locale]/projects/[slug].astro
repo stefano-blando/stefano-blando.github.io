@@ -1,4 +1,5 @@
 ---
+import ClimxGlobe from '../../../components/ClimxGlobe.astro';
 import FIGURES from '../../../data/figures.json';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -6,6 +7,7 @@ import Base from '../../../layouts/Base.astro';
 import { collectionFor, translationsOf } from '../../../i18n/content.js';
 import { useTranslations, localise, LANGS } from '../../../i18n/ui.js';
 import { localePaths } from '../../../i18n/routes.js';
+import { coverFor } from '../../../lib/covers.js';
 
 export async function getStaticPaths() {
   const byLang = Object.fromEntries(
@@ -24,11 +26,7 @@ const { Content } = await render(project);
 // Author-supplied links: a blank url renders href="" and reloads the page.
 const links = project.data.links.filter((link) => link.url);
 
-const covers = import.meta.glob('../../../content/projects/*/featured.{png,jpg,jpeg,webp}', {
-  eager: true,
-});
-const cover = Object.entries(covers).find(([path]) => path.includes(`/${project.id}/`))?.[1]
-  ?.default;
+const { dark: cover, light: coverLight } = coverFor('projects', project.id);
 
 const alternates = await translationsOf('projects', project.id, (l) =>
   localise(`/projects/${project.id}/`, l),
@@ -94,9 +92,14 @@ const jsonLd = {
     }
 
     {
-      cover && (
+      project.data.feature === 'climx-globe' && <ClimxGlobe lang={lang} />
+    }
+
+    {
+      cover && !project.data.feature && (
         <figure class="detail-cover">
-          <Image src={cover} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />
+          <Image class:list={[coverLight && 'cover-dark']} src={cover} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />
+          {coverLight && <Image class="cover-light" src={coverLight} alt="" widths={[720, 1440]} sizes="(max-width: 900px) 92vw, 42rem" />}
           {FIGURES[`projects/${project.id}`] && <figcaption class="figure-caption">{FIGURES[`projects/${project.id}`].caption}</figcaption>}
         </figure>
       )

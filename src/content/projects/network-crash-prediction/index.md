@@ -26,4 +26,7 @@ Using daily data from **210 S&P 500 constituents (2013-2025)**, the project comb
 
 The most interesting result is that network-derived signals appear to carry genuine early-warning information, especially around severe and structurally fragile market states. In the strongest configurations, the framework improves both timing and trading performance relative to simpler baselines.
 
+<div data-widget="crash-network" data-src="/data/networks.json"></div>
+<p class="figure-caption">The correlation network month by month. 186 S&P 500 stocks (the thesis data, 2015–2024, keeping stocks with at least 95% of trading days), placed once by how they co-move over the decade, so sectors form neighbourhoods. Each month shows the network the thesis builds (60-day correlations, a link where |ρ| > 0.3) through each stock's three strongest links; the cloud contracts as the network densifies. Below, the share of linked pairs in every month: the median month links 43% of pairs, September 2015 95%, March and April 2020 97%. Drag along the bars or the slider to move in time; hover a stock for its name.</p>
+
 This project is paired with the related thesis page, where the same work is presented as a publication entry.

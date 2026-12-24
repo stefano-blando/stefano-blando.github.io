@@ -53,7 +53,7 @@ links:
   - name: Resoconto Presentazione
     url: /blog/mars-etaps-2026-presentation/
   - name: Interactive Explorer
-    url: /island-model-app/
+    url: /it/projects/island-model-smc/#esplora-il-modello
   - name: Code
     url: https://github.com/andrea-vandin/MultiVeStA
 ---
