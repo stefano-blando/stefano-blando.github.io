@@ -47,10 +47,10 @@ export const UI = {
 
     'home.title': 'Stefano Blando — AI Researcher & PhD Candidate',
     'home.description':
-      "PhD candidate in AI at Scuola Superiore Sant’Anna and the University of Pisa. I build agent-based models to study economic networks, learning and policy.",
+      "PhD candidate in AI at Scuola Superiore Sant’Anna and the University of Pisa. I build agent-based world models of the economy, grounded in data, to study learning in economic networks and which policy conclusions remain defensible.",
     'home.role': 'PhD Candidate · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
-      "I build agent-based models of the economy to study how households and firms learn from one another, how shocks spread through economic networks, and what policy can change.",
+      "I build agent-based world models of the economy, grounded in data, to study how households and firms learn through the networks that connect them, and which policy conclusions remain defensible when the data cannot single out one model.",
     'home.scroll': 'Scroll',
     'home.contact': 'Contact',
     'home.profiles': 'Profiles',
@@ -65,17 +65,17 @@ export const UI = {
 
     'research.title': 'Research — Stefano Blando',
     'research.description':
-      "Agent-based models of the economy: how they are built from data, how behaviour and shocks spread through economic networks, and which policy conclusions stand up to the evidence.",
+      "Agent-based world models of the economy grounded in data: how learning and shocks travel through economic and information networks, and which counterfactuals and policy conclusions remain defensible.",
     'research.heading': 'Research',
     'research.lede':
-      "I study economies as networks of interacting agents. I build agent-based models grounded in data, use them to trace how behaviour and shocks spread across those networks, and test which policy conclusions stand up to the evidence.",
+      "I study economies as complex systems of adaptive agents, modelled from the bottom up and tested for what they can reliably say. I build agent-based world models of the economy grounded in data, study how agents learn through the networks that connect them, and determine which counterfactuals, policy conclusions and decisions remain defensible across the rival models that the data cannot tell apart.",
     'research.programme': 'Research programme',
     'research.build.title': 'Build economic worlds',
-    'research.build.body': 'Agent-based models grounded in data, in which households, firms and banks are linked by several networks at once: employment, ownership, trade and credit. A single agent can hold several roles, one in each layer.',
+    'research.build.body': 'Agent-based world models of the economy grounded in data, in which households, firms, banks and public institutions interact through credit, production, labour, markets and public finance. Contracts post double-entry records, so stocks and flows stay consistent by construction. Each model is one hypothesis in a family of rival executable economies, and learned world models trained across the family state where they remain valid.',
     'research.understand.title': 'Understand how they evolve',
-    'research.understand.body': 'How agents form expectations by learning from one another, and how the overlap between trade, credit and information networks decides whether a shock is amplified or absorbed.',
+    'research.understand.body': 'How agents, from heuristic rules to reinforcement learning and language models, form expectations from limited local information, and how the networks that connect them shape what they learn. Economic links (employment, trade, credit) and information links (who observes whom) are separate layers, alongside interactions in groups. Counting the stable regimes of a stochastic model shows whether a learning rule leads the economy to one outcome or to several.',
     'research.evaluate.title': 'Evaluate interventions',
-    'research.evaluate.body': 'Which models fit the data, and whether their policy conclusions hold when agents learn in different ways, so that who bears the cost of an intervention does not hinge on a single modelling choice.',
+    'research.evaluate.body': 'Which mechanisms the data can identify and which remain observationally equivalent, and whether a policy conclusion, and the decision built on it, holds across the versions of a model that the data cannot tell apart. Statistical verification estimates the probability that a conclusion holds, with a declared precision.',
     'research.pillars': 'Research by theme',
     'research.publications': 'publications',
     'research.publication': 'publication',
@@ -236,10 +236,10 @@ export const UI = {
 
     'home.title': 'Stefano Blando — Ricercatore in IA e dottorando',
     'home.description':
-      "Dottorando in IA alla Scuola Superiore Sant’Anna e all’Università di Pisa. Sviluppo modelli ad agenti per studiare reti economiche, apprendimento e politiche pubbliche.",
+      "Dottorando in IA alla Scuola Superiore Sant’Anna e all’Università di Pisa. Sviluppo modelli del mondo ad agenti dell’economia, basati sui dati, per studiare l’apprendimento nelle reti economiche e quali conclusioni di politica economica restano difendibili.",
     'home.role': 'Dottorando · Scuola Superiore Sant’Anna & Università di Pisa',
     'home.lede':
-      "Sviluppo modelli ad agenti dell’economia per studiare come famiglie e imprese imparano le une dalle altre, come gli shock si propagano nelle reti economiche e che cosa può cambiare la politica economica.",
+      "Sviluppo modelli del mondo ad agenti dell’economia, basati sui dati, per studiare come famiglie e imprese imparano attraverso le reti che le collegano, e quali conclusioni di politica economica restano difendibili quando i dati non bastano a individuare un solo modello.",
     'home.scroll': 'Scorri',
     'home.contact': 'Contatti',
     'home.profiles': 'Profili',
@@ -254,17 +254,17 @@ export const UI = {
 
     'research.title': 'Ricerca — Stefano Blando',
     'research.description':
-      "Modelli ad agenti dell’economia: come si costruiscono a partire dai dati, come comportamenti e shock si diffondono nelle reti economiche e quali conclusioni di politica economica reggono alla prova dei dati.",
+      "Modelli del mondo ad agenti dell’economia basati sui dati: come apprendimento e shock viaggiano nelle reti economiche e informative, e quali controfattuali e conclusioni di politica economica restano difendibili.",
     'research.heading': 'Ricerca',
     'research.lede':
-      "Studio le economie come reti di agenti che interagiscono. Sviluppo modelli ad agenti basati sui dati, li uso per seguire come comportamenti e shock si diffondono in queste reti e verifico quali conclusioni di politica economica reggono alla prova empirica.",
+      "Studio le economie come sistemi complessi di agenti adattivi, modellati dal basso e messi alla prova su ciò che possono affermare in modo affidabile. Costruisco modelli del mondo ad agenti dell’economia basati sui dati, studio come gli agenti imparano attraverso le reti che li collegano e determino quali controfattuali, conclusioni di politica economica e decisioni restano difendibili tra i modelli rivali che i dati non riescono a distinguere.",
     'research.programme': 'Programma di ricerca',
     'research.build.title': 'Costruire mondi economici',
-    'research.build.body': 'Modelli ad agenti basati sui dati, in cui famiglie, imprese e banche sono collegate da più reti contemporaneamente: lavoro, proprietà, commercio e credito. Uno stesso agente può avere più ruoli, uno in ciascuno strato.',
+    'research.build.body': 'Modelli del mondo ad agenti dell’economia basati sui dati, in cui famiglie, imprese, banche e istituzioni pubbliche interagiscono attraverso credito, produzione, lavoro, mercati e finanza pubblica. I contratti registrano scritture in partita doppia, così stock e flussi restano coerenti per costruzione. Ogni modello è un’ipotesi in una famiglia di economie eseguibili rivali, e i modelli del mondo appresi sull’intera famiglia dichiarano dove restano validi.',
     'research.understand.title': 'Capire come evolvono',
-    'research.understand.body': 'Come gli agenti formano le aspettative imparando gli uni dagli altri, e come la sovrapposizione tra reti commerciali, creditizie e informative determina se uno shock viene amplificato o assorbito.',
+    'research.understand.body': 'Come gli agenti, dalle regole euristiche all’apprendimento per rinforzo e ai modelli linguistici, formano le aspettative con informazione locale limitata, e come le reti che li collegano determinano ciò che imparano. I legami economici (lavoro, commercio, credito) e quelli informativi (chi osserva chi) sono strati distinti, accanto alle interazioni di gruppo. Contare i regimi stabili di un modello stocastico mostra se una regola di apprendimento porta l’economia a un solo esito o a più esiti.',
     'research.evaluate.title': 'Valutare gli interventi',
-    'research.evaluate.body': 'Quali modelli sono coerenti con i dati, e se le loro conclusioni di politica economica reggono quando gli agenti imparano in modi diversi, così che la risposta a chi sostiene il costo di un intervento non dipenda da una singola scelta di modellazione.',
+    'research.evaluate.body': 'Quali meccanismi i dati permettono di identificare e quali restano osservazionalmente equivalenti, e se una conclusione di politica economica, e la decisione che ne deriva, regge in tutte le versioni di un modello che i dati non distinguono. La verifica statistica stima la probabilità che una conclusione valga, con una precisione dichiarata.',
     'research.pillars': 'Ricerca per tema',
     'research.publications': 'pubblicazioni',
     'research.publication': 'pubblicazione',

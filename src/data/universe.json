@@ -25,7 +25,7 @@
       "index": 2,
       "title": "World",
       "description": "Where and when: the structure in which agents act and how it evolves, from networks and higher-order interactions to geography.",
-      "detailed_text": "Agents do not interact at random. They are linked by credit, trade, ownership and information, often in groups rather than in pairs, and they live in places exposed to different risks. This pillar treats space and time as a single object: the structure of these connections together with its evolution, as networks form, rewire and pass through regime shifts and transitions. The tools are network science, higher-order networks and graph machine learning.",
+      "detailed_text": "Agents do not interact at random. They are linked by employment, trade and credit, and by who observes whom, often in groups rather than in pairs, and they live in places exposed to different risks. This pillar treats space and time as a single object: the structure of these connections together with its evolution, as networks form, rewire and pass through regime shifts and transitions. The tools are network science, higher-order networks and graph machine learning.",
       "topics": [
         "Network Science",
         "Higher-Order Networks",
