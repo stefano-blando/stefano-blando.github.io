@@ -4,8 +4,8 @@
  *
  * Two layers from the final Main-track submission (r124_m240): change in the hottest day of the
  * year (TXx) and in the wettest five days (Rx5day), as 10-year means against 2015-2024, on the
- * scorer's 46 AR6 regions. Data: /data/climx-globe.{png,json} (scripts/export_globe_data.py in
- * the ClimX repo); coastlines: Natural Earth 1:110m (public domain).
+ * scorer's 46 AR6 regions. Data: /data/climx-globe.{webp,json} (PNG from scripts/export_globe_data.py in
+ * the ClimX repo, stored as lossless WebP: pixel-identical, half the size); coastlines: Natural Earth 1:110m (public domain).
  *
  * One shader does the work: it decodes the atlas (R heat, G water, B region), blends two frames,
  * interpolates inside each region, and draws region borders and the hovered region. Rendering
@@ -218,7 +218,7 @@ const S = {
       try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
       catch { root.hidden = true; return; }
       const [atlas, meta, coast] = await Promise.all([
-        decodeAtlas('/data/climx-globe.png'),
+        decodeAtlas('/data/climx-globe.webp'),
         fetch('/data/climx-globe.json').then((r) => r.json()),
         fetch('/data/coastlines-110m.json').then((r) => r.json()),
       ]);

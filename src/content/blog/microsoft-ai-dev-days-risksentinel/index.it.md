@@ -28,4 +28,4 @@ L'applicazione unisce la ricerca teorica sulla stabilità delle reti finanziarie
 
 - [Vedi la scheda del progetto](/projects/risk-sentinel/)  
 - Repository GitHub: [risk-sentinel](https://github.com/stefano-blando/risk-sentinel)  
-- Demo Online: [Streamlit App](https://risk-sentinel-hxq8pzyujwbmbokegefcaq.streamlit.app/)
+- Demo Online: [Streamlit App](https://risk-sentinel-stefanoblando.streamlit.app/)

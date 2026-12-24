@@ -28,4 +28,4 @@ The project connects theoretical research in financial network stability with wo
 
 - [View the project page](/projects/risk-sentinel/)  
 - GitHub Repository: [risk-sentinel](https://github.com/stefano-blando/risk-sentinel)  
-- Live Demonstration: [Streamlit App](https://risk-sentinel-hxq8pzyujwbmbokegefcaq.streamlit.app/)
+- Live Demonstration: [Streamlit App](https://risk-sentinel-stefanoblando.streamlit.app/)
